@@ -183,7 +183,7 @@ input:focus,textarea:focus{border-color:var(--honey);box-shadow:0 0 0 3px rgba(2
       <div class="kpi"><div class="l">いま稼働中</div><div class="v" id="kWork">—</div><div class="s" id="kWorkS"></div></div>
       <div class="kpi"><div class="l">本日の総稼働時間</div><div class="v" id="kHours">—</div><div class="s">全スタッフ合計</div></div>
       <div class="kpi"><div class="l">本日の日報</div><div class="v" id="kRep">—</div><div class="s">提出済み / 稼働者</div></div>
-      <div class="kpi"><div class="l">扶養枠アラート（週20h）</div><div class="v" id="kAlert">—</div><div class="s" id="kAlertS">18h超えで赤</div></div>
+      <div class="kpi"><div class="l">扶養枠アラート（週16h）</div><div class="v" id="kAlert">—</div><div class="s" id="kAlertS">16h超えで赤</div></div>
     </div>
     <div class="panel"><h3>本日の稼働状況</h3><div class="tw"><table id="monTbl">
       <tr><th>スタッフ</th><th>担当</th><th>状態</th><th>出勤</th><th>退勤</th><th>本日</th><th>今週</th></tr>
@@ -348,7 +348,7 @@ function renderMon(){
     if(mine.length)activeCnt++;
     if(reportsToday[st.id])repCnt++;
     totalMin+=c.workedMin;
-    const over=wkMin>=18*60;
+    const over=wkMin>16*60;
     if(over)alerts++;
     const stMap={none:'<span class="st3 f">未出勤</span>',working:'<span class="st3 w">稼働中</span>',break:'<span class="st3 b">休憩中</span>',done:reportsToday[st.id]?'<span class="st3 d">完了・日報✓</span>':'<span class="st3 d">退勤・日報待ち</span>'};
     rows+=`<tr><td class="nm">${esc(st.name||'')}</td><td>${esc(st.clientName||'—')}</td><td>${stMap[c.state]}</td>
@@ -373,7 +373,7 @@ function renderMon(){
   $('kRep').textContent=repCnt+' / '+activeCnt;
   $('kAlert').textContent=alerts;
   $('kAlert').style.color=alerts?'var(--red)':'';
-  $('kAlertS').textContent=alerts?'要振替の相談':'18h超えで赤';
+  $('kAlertS').textContent=alerts?'要振替の相談':'16h超えで赤';
   $('kAlertS').className='s '+(alerts?'r':'');
   // punch log
   const logs=punchToday.slice().sort((a,b)=>(b.at?.toMillis?.()||0)-(a.at?.toMillis?.()||0));

@@ -311,7 +311,7 @@ button{font-family:inherit}
       <div class="rowh"><span class="lb" id="wkLb">THIS WEEK</span><span class="wkTot" id="wkTot">0h</span></div>
       <div class="bars" id="wkBars"></div>
       <div class="capbar"><div class="capfill" id="capFill" style="width:0%"></div><div class="capmark"></div></div>
-      <div class="caplbl"><span id="capLb">Weekly limit 20h</span><span id="capTxt">0 / 20h</span></div>
+      <div class="caplbl"><span id="capLb">Weekly limit 16h</span><span id="capTxt">0 / 16h</span></div>
     </div>
 
     <!-- THIS MONTH -->
@@ -395,7 +395,7 @@ en:{sub:'STAFF APP',email:'Email',pass:'Password',signin:'Sign In',loginErr:'Sig
  breakBtn:'Break',finishBtn:'Finish',workingTime:'WORKING TIME',onDuty:'\u25cf On duty',onBreak:'\u2615 On break',
  tasksLb:"TODAY'S TASKS",noTasks:'No tasks set. Ask the office.',photoTake:'Take photo of locked door',photoReady:'Lock photo ready \u2713',
  allDone:'ALL DONE?',submit:'Submit Report',greatWork:'Great work today!',
- wkLb:'THIS WEEK',capLb:'Weekly limit 20h',stVl:'Visits this month',stHl:'Hours this month',
+ wkLb:'THIS WEEK',capLb:'Weekly limit 16h',stVl:'Visits this month',stHl:'Hours this month',
  hist:'History',reports:'reports',tasksW:'tasks',worked:'worked',
  chatSub:'Messages are translated automatically \ud83c\udf10',msgPh:'Message in English is OK!',office:'Hachi Office',
  signout:'Sign out',
@@ -411,7 +411,7 @@ ja:{sub:'\u30b9\u30bf\u30c3\u30d5\u30a2\u30d7\u30ea',email:'\u30e1\u30fc\u30eb\u
  breakBtn:'\u4f11\u61a9',finishBtn:'\u9000\u52e4',workingTime:'\u52e4\u52d9\u6642\u9593',onDuty:'\u25cf \u52e4\u52d9\u4e2d',onBreak:'\u2615 \u4f11\u61a9\u4e2d',
  tasksLb:'\u4eca\u65e5\u306e\u30bf\u30b9\u30af',noTasks:'\u30bf\u30b9\u30af\u672a\u8a2d\u5b9a\u3002\u672c\u90e8\u306b\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002',photoTake:'\u65bd\u9320\u5199\u771f\u3092\u64ae\u308b',photoReady:'\u65bd\u9320\u5199\u771fOK \u2713',
  allDone:'\u5168\u90e8\u7d42\u308f\u3063\u305f\uff1f',submit:'\u65e5\u5831\u3092\u9001\u4fe1',greatWork:'\u4eca\u65e5\u3082\u304a\u3064\u304b\u308c\u3055\u307e\u3067\u3057\u305f\uff01',
- wkLb:'\u4eca\u9031',capLb:'\u9031\u306e\u4e0a\u965020h\uff08\u6276\u990a\u67a0\uff09',stVl:'\u4eca\u6708\u306e\u8a2a\u554f',stHl:'\u4eca\u6708\u306e\u6642\u9593',
+ wkLb:'\u4eca\u9031',capLb:'\u9031\u306e\u4e0a\u965016h\uff08\u6276\u990a\u67a0\uff09',stVl:'\u4eca\u6708\u306e\u8a2a\u554f',stHl:'\u4eca\u6708\u306e\u6642\u9593',
  hist:'\u5c65\u6b74',reports:'\u4ef6',tasksW:'\u30bf\u30b9\u30af',worked:'\u52e4\u52d9',
  chatSub:'\u30e1\u30c3\u30bb\u30fc\u30b8\u306f\u81ea\u52d5\u3067\u7ffb\u8a33\u3055\u308c\u307e\u3059 \ud83c\udf10',msgPh:'\u30e1\u30c3\u30bb\u30fc\u30b8\u3092\u5165\u529b...',office:'\u30cf\u30c1\u672c\u90e8',
  signout:'\u30ed\u30b0\u30a2\u30a6\u30c8',
@@ -636,11 +636,11 @@ function renderWeek(){
   const lbl=['M','T','W','T','F','S','S'];
   $('wkBars').innerHTML=per.map((m,i)=>`<div class="bar ${m?'':'zero'} ${i===ti?'today':''}"><div class="bf" style="height:${Math.max(5,Math.round(m/max*100))}%"></div><span>${lbl[i]}</span></div>`).join('');
   $('wkTot').textContent=minToH(tot);
-  const pct=Math.min(100,tot/(20*60)*100);
+  const pct=Math.min(100,tot/(16*60)*100);
   $('capFill').style.width=pct+'%';
-  $('capFill').classList.toggle('warn',tot>=18*60);
-  $('capTxt').textContent=minToH(tot)+' / 20h';
-  $('capTxt').className=tot>=18*60?'warn':'';
+  $('capFill').classList.toggle('warn',tot>16*60);
+  $('capTxt').textContent=minToH(tot)+' / 16h';
+  $('capTxt').className=tot>16*60?'warn':'';
 }
 function renderStats(){
   const ym=todayStr().slice(0,7);
