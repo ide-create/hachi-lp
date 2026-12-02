@@ -17,7 +17,7 @@ T=[
 ('<small>基本情報</small>','<small>Company</small>'),('<small>ご相談・資料請求</small>','<small>Contact us</small>'),
 ('<p>名古屋のプライベートハウスキーピング</p>','<p>Private Housekeeping in Nagoya</p>'),
 ('<h2 class="jp">名古屋の住まいへ、<br>毎週、同じ担当が。</h2>','<h2 class="jp">To your home in Nagoya.<br>The same housekeeper, every week.</h2>'),
-('東区、千種区、昭和区、名東区、瑞穂区。家事、日用品の買い足し、立ち会いまで、暮らしにかかわることを一つの窓口でお引き受けします。','Higashi, Chikusa, Showa, Meito and Mizuho wards. Housekeeping, restocking and waiting in for deliveries, handled through one contact.'),
+('東区、千種区、昭和区、名東区、瑞穂区。家事、ゴミ出し、日用品の買い足しまで、暮らしにかかわることを一つの窓口でお引き受けします。','Higashi, Chikusa, Showa, Meito and Mizuho wards. Housekeeping, taking out the rubbish and restocking, handled through one contact.'),
 ('干して、たたんで、しまうまで','Hung, folded and put away'),
 ('洗濯物を干し、たたみ、ご家庭の決まった場所へしまいます。たたみ方もしまう場所も、一度うかがえば、次からは何も言わなくて大丈夫です。','We hang your laundry, fold it and put it back where it belongs. Tell us once how you like it done, and you never need to explain again.'),
 ('詳しく見る','View more'),
@@ -28,7 +28,7 @@ T=[
 ('空いた時間は、ご自身とご家族のために','The time you get back is yours'),
 ('家事にかけていた時間が、ご家族と囲む食卓や、週末の朝に変わります。お留守のあいだにすべて終わるので、毎回の指示も、立ち会いもいりません。','Hours once spent on housework become dinner with your family or a slow weekend morning. Everything is done while you are out, with no instructions each time and no need to be there.'),
 ('<h3 class="h">来て、掃除して、帰る。<br>そこで終わらせない。</h3>','<h3 class="h">Come, clean, leave.<br>We do not stop there.</h3>'),
-('一般的な家事代行は、訪問のたびに「点」で関わります。ハチライフは、同じ担当がご家庭を知り、家事だけでなく、買い足しや立ち会いまでを続けてお引き受けします。','Most cleaning services start from zero on every visit. At Hachi Life, one housekeeper gets to know your home and keeps looking after it: the housework, the restocking and the waiting in.'),
+('一般的な家事代行は、訪問のたびに「点」で関わります。ハチライフは、同じ担当がご家庭を知り、家事だけでなく、ゴミ出しや買い足しまでを続けてお引き受けします。','Most cleaning services start from zero on every visit. At Hachi Life, one housekeeper gets to know your home and keeps looking after it: the housework, the rubbish and the restocking.'),
 ('たたみ方もしまう場所も、一度うかがえば手順書に残します。','How you fold and where things go: tell us once and it stays in your handbook.'),
 ('洗濯物を干す・取り込む','Hanging out and bringing in laundry'),('<li>たたむ</li>','<li>Folding</li>'),('ご家庭の決まった場所へしまう','Putting everything back in its place'),
 ('毎週同じ担当が、同じ手順で。汚れをためません。','The same housekeeper, the same routine, every week. Nothing builds up.'),
@@ -36,16 +36,16 @@ T=[
 ('寝室とお部屋を、整えておく','Bedrooms and living spaces, kept in order'),
 ('お帰りのときには、すべてが済んでいます。','Everything is done by the time you are home.'),
 ('ベッドメイキング、シーツのかけ直し','Bed making and changing sheets'),('リビングと寝室のお掃除','Cleaning the living room and bedrooms'),('1回4時間、ご家庭ごとの手順書に沿って','Four hours per visit, following your home handbook'),
-('買い足しも、立ち会いも、任せる','Restocking and waiting in, handled'),
-('「買わなければ」「家にいなければ」を、暮らしからなくします。','No more "I need to buy that" or "I have to be home for that".'),
-('日用品の在庫の確認と補充','Checking and restocking household supplies'),('お買い物の代行','Shopping on your behalf'),('宅配、修理、点検の立ち会い','Waiting in for deliveries, repairs and inspections'),
+('ゴミ出しも、買い足しも、任せる','Rubbish and restocking, handled'),
+('「出さなければ」「買わなければ」を、暮らしからなくします。','No more "I need to take that out" or "I need to buy that".'),
+('日用品の在庫の確認と補充','Checking and restocking household supplies'),('お買い物の代行','Shopping on your behalf'),('ゴミ出し（すべてのプラン）','Taking out the rubbish (every plan)'),
 ('ご要望は、アプリでひとこと','One line in the app is enough'),
 ('お客様専用のアプリから、担当と日本人の責任者に直接届きます。','Your message goes straight to your housekeeper and our Japanese manager.'),
-('「洗剤がそろそろない」「来週は立ち会いを」','"We are low on detergent." "Please wait in next week."'),('毎回の作業のご報告と、施錠の写真','A report after every visit, with a photo of the locked door'),('日本語でも、英語でも','In English or Japanese'),
+('「洗剤がそろそろない」「今週は寝室を念入りに」','"We are low on detergent." "Extra care in the bedroom this week, please."'),('毎回の作業のご報告と、施錠の写真','A report after every visit, with a photo of the locked door'),('日本語でも、英語でも','In English or Japanese'),
 ('家事のない時間を、毎週つくる','Time without housework, every week'),
 ('お支払いいただいているのは、ご自身とご家族の時間です。','What you are paying for is time for yourself and your family.'),
 ('<li>お留守のあいだに、すべて終わります</li>','<li>Everything is done while you are out</li>'),('<li>毎回の指示も、立ち会いもいりません</li>','<li>No instructions each time, no need to be there</li>'),('<li>作業のご報告は、アプリに届きます</li>','<li>A report of each visit arrives in your app</li>'),
-('※ ゴミ出し、日用品の補充、立ち会いは、EXECUTIVE と PLATINUM に含まれます。日用品の補充で生じる品物の代金は、お客様のご負担です。立ち会いは訪問の日時に合わせてお受けし、別の日時はご相談ください。アイロンがけ、お料理、お子さまの見守り、介護・医療行為は、お受けしておりません。','* Taking out the rubbish, restocking and waiting in are included in EXECUTIVE and PLATINUM. The cost of items bought for restocking is charged to you at cost. Waiting in is arranged during scheduled visits; please ask about other times. We do not offer ironing, cooking, childminding, nursing care or medical care.'),
+('※ ゴミ出しは、すべてのプランに含まれます。日用品の補充は、EXECUTIVE と PLATINUM に含まれます。補充で生じる品物の代金は、お客様のご負担です。アイロンがけ、お料理、お子さまの見守り、介護・医療行為は、お受けしておりません。','* Taking out the rubbish is included in every plan. Restocking is included in EXECUTIVE and PLATINUM. The cost of items bought for restocking is charged to you at cost. We do not offer ironing, cooking, childminding, nursing care or medical care.'),
 ('<h3 class="h">あわせて、お約束すること</h3>','<h3 class="h">Also included, and promised</h3>'),
 ('<p class="lead">担当固定と英語のある暮らしは、すべてのプランに。金曜仕上げは EXECUTIVE からお付けします。</p>','<p class="lead">The same housekeeper and English at home come with every plan. Friday finish is included from EXECUTIVE.</p>'),
 ('alt="夕方の光が入る、整ったリビング"','alt="A tidy living room in evening light"'),('alt="ベッドにシーツをかける担当"','alt="A housekeeper spreading a sheet over a bed"'),('alt="お子さまを抱いて絵本を読む時間"','alt="Reading a picture book with a child"'),
@@ -77,7 +77,7 @@ T=[
 ('<b>ご相談・資料請求</b>','<b>Get in touch</b>'),('フォームまたはお電話で。1営業日以内に担当よりご連絡します。','By form or phone. We reply within one business day.'),
 ('<b>ご自宅でのお打ち合わせ</b>','<b>A visit to your home</b>'),('お住まいとご要望を伺い、プランと曜日を決めます。','We see your home, hear what you need, and agree a plan and a day.'),
 ('<b>手順書の作成</b>','<b>Your home handbook</b>'),('ご家庭のやり方を一冊にまとめます。すべての作業は、ここから始まります。','We write down how your household does things. All our work starts from this.'),
-('<b>ご利用開始</b>','<b>Service begins</b>'),('初回と2回目は、責任者が同行します。2027年2月より。','Our manager accompanies the first two visits. From February 2027.'),
+('<b>ご利用開始</b>','<b>Service begins</b>'),('初回は、責任者が同行します。2027年2月より。','Our manager accompanies the first visit. From February 2027.'),
 ('<h3 class="h">ご利用をお考えの方へ</h3>','<h3 class="h">Thinking of joining us?</h3>'),
 ('2027年2月の開始に向けて、先行でお受けしています。お伺いできる曜日と時間には限りがあります。まずはご相談ください。','We are taking early enquiries ahead of our February 2027 start. Available days and times are limited, so please get in touch first.'),
 ('>ご相談・資料請求</a>','>Contact us</a>'),
@@ -104,7 +104,7 @@ for a,b in T:
     if a not in s: print('MISSING:',a[:50])
     s=s.replace(a,b)
 import json as _j
-_d='Housekeeping service in Nagoya with one dedicated English-speaking Filipino housekeeper. Same person, same day, every week: laundry, kitchen and bath, bedrooms, restocking and waiting in. 4 hours a visit, from ¥54,500 per month, no joining fee. Starting February 2027.'
+_d='Housekeeping service in Nagoya with one dedicated English-speaking Filipino housekeeper. Same person, same day, every week: laundry, kitchen and bath, bedrooms, rubbish and restocking. 4 hours a visit, from ¥54,500 per month, no joining fee. Starting February 2027.'
 _m=re.search(r'<meta name="description" content="[^"]*">',s); s=s[:_m.start()]+'<meta name="description" content="'+_d+'">'+s[_m.end():]
 s=re.sub(r'<script type="application/ld\+json">.*?</script>\n?','',s,flags=re.S)
 _f=re.findall(r'<details class="q"><summary>(.*?)</summary><p>(.*?)</p></details>',s)
