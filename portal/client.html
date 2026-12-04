@@ -331,6 +331,16 @@ function renderNext(){
 /* request: 今回のご希望（チェック → 金額表示 → 事務局へ送信） */
 function rqTier(){const f=+(meDoc&&meDoc.freq)||1;return Math.min(3,Math.max(1,f))-1}
 function yen(n){return n.toLocaleString('ja-JP')}
+// その月にすでに申し込んだ回数（「月◯回まで無料」の判定用）
+function rqUsed(id){
+  const mon=todayStr().slice(0,7);
+  return (lastMsgs||[]).filter(m=>m.kind==='request'&&(m.items||[]).some(x=>x.id===id)&&
+    ((m.at&&m.at.toDate)?todayStr(m.at.toDate()):todayStr()).slice(0,7)===mon).length;
+}
+function rqPrice(o){
+  if(o.freePerMonth&&rqUsed(o.id)<o.freePerMonth)return 0;
+  return o.price[rqTier()];
+}
 function rqNext(){
   const up=myVisits.filter(v=>(v.day||'')>=todayStr()).sort((a,b)=>(a.day||'').localeCompare(b.day||''));
   return up.length?up[0]:null;
@@ -340,7 +350,7 @@ function renderReq(){
   $('rqDay').textContent=nx?fmtDay(nx.day)+' の訪問':'次回の訪問';
   const keep={};document.querySelectorAll('#rqList input').forEach(i=>keep[i.value]=i.checked);
   $('rqList').innerHTML=HL_OPTIONS.map(o=>{
-    const p=o.price[t];
+    const p=rqPrice(o);
     return `<label class="rq-item"><input type="checkbox" value="${o.id}" ${keep[o.id]?'checked':''}>
       <span class="rq-box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span>
       <span class="rq-tx"><span class="rq-n">${esc(o.name)}</span><div class="rq-s">${esc(o.desc)}</div></span>
@@ -352,7 +362,7 @@ function renderReq(){
 function rqPicked(){return [...document.querySelectorAll('#rqList input:checked')].map(i=>HL_OPTIONS.find(o=>o.id===i.value)).filter(Boolean)}
 function rqSum(){
   const t=rqTier(),pk=rqPicked();
-  const total=pk.reduce((a,o)=>a+o.price[t],0);
+  const total=pk.reduce((a,o)=>a+rqPrice(o),0);
   $('rqTotal').innerHTML=yen(total)+'<small>円</small>';
   $('rqSend').disabled=!pk.length;
   return total;
@@ -370,7 +380,7 @@ function rqShowSent(){
 $('rqSend').onclick=async()=>{
   const t=rqTier(),pk=rqPicked();if(!pk.length)return;
   const nx=rqNext(),day=nx?nx.day:null,note=$('rqNote').value.trim();
-  const items=pk.map(o=>({id:o.id,name:o.name,price:o.price[t]}));
+  const items=pk.map(o=>({id:o.id,name:o.name,price:rqPrice(o)}));
   const total=items.reduce((a,x)=>a+x.price,0);
   const text='【ご希望】'+(day?fmtDay(day)+' の訪問':'次回の訪問')+'\n'
     +items.map(x=>'・'+x.name+'（'+(x.price?yen(x.price)+'円':'無料')+'）').join('\n')
@@ -413,7 +423,7 @@ function renderReports(){
 /* chat */
 function renderChat(msgs){
   lastMsgs=msgs;
-  try{rqShowSent()}catch(e){}
+  try{renderReq()}catch(e){}
   msgs.sort((a,b)=>(a.at?.toMillis?.()||9e15)-(b.at?.toMillis?.()||9e15));
   $('chatBox').innerHTML=msgs.map(m=>{
     const mine=m.from==='client';
