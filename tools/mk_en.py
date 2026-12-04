@@ -71,7 +71,7 @@ T=[
 ('安心は、人柄ではなく仕組みでお約束します。','We promise safety through systems, not just good character.'),
 ('<b>鍵のお預かり</b>','<b>Your keys</b>'),('鍵には管理番号だけを付け、ご住所やお名前は記しません。月に一度、鍵の現物を確認します。万一紛失した場合は、鍵の交換費用を当社が負担します。','Keys carry a control number only, never your name or address. We check every key once a month. If a key is ever lost, we pay for the lock to be replaced.'),
 ('<b>毎回のご報告</b>','<b>A report every visit</b>'),('作業の内容と時間が、お客様専用のアプリに届きます。ご要望もアプリからいつでも。','What was done and how long it took arrives in your app. Send requests from the app at any time.'),
-('<b>現金を扱わない</b>','<b>No cash</b>'),('お買い物は当社名義のプリペイドカードで。レシートは当日中にご確認いただけます。','Shopping is paid with a company prepaid card. You can see the receipt the same day.'),
+('<b>お一人おひとりの声を、すぐに</b>','<b>Your voice, acted on quickly</b>'),('始まったばかりのサービスです。だからこそ、お一人おひとりの声をすぐに反映し、より良いサービスにしていきます。「ここをこうしてほしい」というご意見・ご要望を、いつでもお聞かせください。','We are a new service. That is exactly why we listen to each family and act on what you tell us right away. Please tell us anything you would like done differently, at any time.'),
 ('<b>保険と日本語の窓口</b>','<b>Insured, with a local office</b>'),('賠償責任保険に加入したうえでサービスを始めます。ご契約とご相談は、日本語でお受けします。','Liability insurance will be in place before service begins. Contracts and enquiries are handled by our office in Nagoya.'),
 ('<h3 class="h">ご利用までの流れ</h3>','<h3 class="h">How to start</h3>'),
 ('<b>ご相談・資料請求</b>','<b>Get in touch</b>'),('フォームまたはお電話で。1営業日以内に担当よりご連絡します。','By form or phone. We reply within one business day.'),
