@@ -1,5 +1,5 @@
 // Hachi Life Portal — service worker (network first, cache fallback ＋ プッシュ通知)
-const CACHE = 'hachi-portal-v2';
+const CACHE = 'hachi-portal-v3';
 
 // --- プッシュ通知（Firebase Cloud Messaging）。通知の表示とタップ時の画面オープンはSDKが行う ---
 try {

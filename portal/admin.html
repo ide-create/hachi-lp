@@ -566,6 +566,7 @@ function renderClients(){
      <div class="row2">
        <div><label>世帯名（「様」なし・例: 斎藤）</label><input type="text" class="c-name" value="${esc(c.name||'')}"></div>
        <div><label>担当スタッフ</label><select class="c-staff">${staffs.map(s=>`<option value="${s.id}" ${c.staffUid===s.id?'selected':''}>${esc(s.name||s.id)}</option>`).join('')}</select></div>
+       <div><label>ご契約（オプション料金の区分）</label><select class="c-freq">${[1,2,3].map(n=>`<option value="${n}" ${(+c.freq||1)===n?'selected':''}>週${n}回</option>`).join('')}</select></div>
      </div>
      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
        <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" class="c-active" ${c.active!==false?'checked':''}>有効</label>
@@ -580,7 +581,8 @@ function renderClients(){
       await db.collection('clients').doc(cid).set({
         name:e.querySelector('.c-name').value.trim(),
         staffUid:staffUid||null,
-        active:e.querySelector('.c-active').checked
+        active:e.querySelector('.c-active').checked,
+        freq:+e.querySelector('.c-freq').value||1
       },{merge:true});
       if(staffUid)await db.collection('staff').doc(staffUid).set({clientUid:cid},{merge:true}); // スタッフ側にも紐付け
       toast('保存しました');

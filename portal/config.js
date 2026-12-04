@@ -17,6 +17,15 @@ const firebaseConfig = {
 const PUSH_VAPID_KEY = "";
 const NOTIFY_URL = "";
 
+// ===== オプション料金（円・税込）。price は [週1回, 週2回, 週3回] の順。0 は無料 =====
+// 金額を変えるときは、ここの数字だけ直す
+const HL_OPTIONS = [
+  {id:'shop',  name:'買い物補助',               desc:'お買い物にご一緒して、荷物をお持ちします', unit:'1回', price:[500, 500, 0]},
+  {id:'place', name:'いつもと違う場所のお掃除', desc:'4時間の中で、場所を入れ替えます',         unit:'',    price:[0, 0, 0], note:'ご希望の場所'},
+  {id:'move',  name:'訪問日の振替',             desc:'ご都合による日程の変更（月2回まで）',     unit:'1回', price:[3000, 1500, 0], note:'ご希望の日'},
+  {id:'deep',  name:'年末の大掃除',             desc:'4時間の追加訪問',                         unit:'1回', price:[20000, 10000, 0], note:'ご希望の日'}
+];
+
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();

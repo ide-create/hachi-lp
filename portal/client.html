@@ -98,6 +98,32 @@ button{font-family:inherit}
 .stat .sv{font-family:var(--disp);font-size:31px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
 .stat .sv small{font-size:17px}
 .stat .sl{font-size:10.5px;font-weight:700;color:var(--mut2)}
+/* request (今回のご希望) */
+.rq-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rq-d{font-size:12px;font-weight:800;color:var(--mut)}
+.rq-item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rq-item:first-of-type{margin-top:8px;border-top:1px solid var(--line)}
+.rq-item input{position:absolute;opacity:0;pointer-events:none}
+.rq-box{flex:none;width:24px;height:24px;border-radius:8px;border:1.6px solid var(--line2);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:.15s}
+.rq-box svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.rq-item input:checked+.rq-box{background:var(--honey);border-color:var(--honey)}
+.rq-item input:checked+.rq-box svg{opacity:1}
+.rq-tx{flex:1;min-width:0}
+.rq-n{font-size:14.5px;font-weight:800;line-height:1.4}
+.rq-s{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.5}
+.rq-p{flex:none;font-size:13.5px;font-weight:900;color:var(--golddeep);white-space:nowrap;margin-top:2px}
+.rq-p.free{color:var(--grn)}
+.rq-p small{font-size:10.5px;font-weight:700;color:var(--mut2);margin-left:2px}
+.rq-note{width:100%;margin-top:14px;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);resize:none;min-height:64px;outline:none}
+.rq-note:focus{border-color:var(--honey)}
+.rq-sum{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.rq-sum b{font-size:22px;color:var(--ink);font-weight:900}
+.rq-sum b small{font-size:12px;margin-left:2px}
+.rq-fine{font-size:10.5px;color:var(--mut2);margin-top:4px;line-height:1.6}
+.rq-btn{width:100%;margin-top:14px;border:0;border-radius:999px;padding:14px;font:inherit;font-size:14.5px;font-weight:900;color:#231A0F;background:linear-gradient(180deg,var(--honey2),var(--honey));box-shadow:0 6px 16px rgba(233,161,59,.3);cursor:pointer}
+.rq-btn:disabled{opacity:.4;box-shadow:none}
+.rq-sent{margin-top:12px;background:var(--cream);border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.7;color:var(--mut);white-space:pre-wrap}
+.rq-sent b{color:var(--ink)}
 /* history */
 .hth{font-size:25px;font-weight:900;letter-spacing:-.3px;margin:20px 0 2px}
 .hsub{font-size:11.5px;color:var(--mut2);font-weight:700}
@@ -177,6 +203,16 @@ button{font-family:inherit}
     <div class="hisub" id="hisub"></div>
 
     <div class="nextv hide" id="nextV"></div>
+
+    <div class="card" id="reqCard">
+      <div class="rq-h"><div class="lb">今回のご希望</div><div class="rq-d" id="rqDay"></div></div>
+      <div id="rqList"></div>
+      <textarea class="rq-note" id="rqNote" placeholder="ご希望の場所や日にちなど、あればご記入ください"></textarea>
+      <div class="rq-sum"><span>追加の料金</span><b id="rqTotal">0<small>円</small></b></div>
+      <div class="rq-fine">税込。月額とあわせてご請求します。送信すると事務局に届き、担当にお伝えします。</div>
+      <button class="rq-btn" id="rqSend" disabled>この内容で送る</button>
+      <div class="rq-sent hide" id="rqSent"></div>
+    </div>
 
     <div class="card" id="latestCard">
       <div class="lb">最新の清掃レポート</div>
@@ -273,6 +309,7 @@ function boot(){
   $('dt').textContent=(n.getMonth()+1)+'/'+n.getDate()+'（'+'日月火水木金土'[n.getDay()]+'）';
   $('hi').textContent=(meDoc.name||'お客')+'様';
   $('hisub').textContent='いつもご利用ありがとうございます 🐝';
+  renderReq();
   db.collection('reports').where('clientUid','==',me.uid)
     .onSnapshot(s=>{myReports=s.docs.map(d=>d.data());renderHome();renderReports()},e=>console.error(e));
   db.collection('visits').where('clientUid','==',me.uid)
@@ -288,7 +325,65 @@ function renderNext(){
     $('nextV').innerHTML='📅 <span>次回の訪問:</span> <b>'+fmtDay(up[0].day)+(up[0].time?' ・ '+esc(up[0].time):'')+'</b>';
     $('nextV').classList.remove('hide');
   }else $('nextV').classList.add('hide');
+  renderReq();
 }
+
+/* request: 今回のご希望（チェック → 金額表示 → 事務局へ送信） */
+function rqTier(){const f=+(meDoc&&meDoc.freq)||1;return Math.min(3,Math.max(1,f))-1}
+function yen(n){return n.toLocaleString('ja-JP')}
+function rqNext(){
+  const up=myVisits.filter(v=>(v.day||'')>=todayStr()).sort((a,b)=>(a.day||'').localeCompare(b.day||''));
+  return up.length?up[0]:null;
+}
+function renderReq(){
+  const t=rqTier(),nx=rqNext();
+  $('rqDay').textContent=nx?fmtDay(nx.day)+' の訪問':'次回の訪問';
+  const keep={};document.querySelectorAll('#rqList input').forEach(i=>keep[i.value]=i.checked);
+  $('rqList').innerHTML=HL_OPTIONS.map(o=>{
+    const p=o.price[t];
+    return `<label class="rq-item"><input type="checkbox" value="${o.id}" ${keep[o.id]?'checked':''}>
+      <span class="rq-box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span>
+      <span class="rq-tx"><span class="rq-n">${esc(o.name)}</span><div class="rq-s">${esc(o.desc)}</div></span>
+      <span class="rq-p ${p?'':'free'}">${p?yen(p)+'円'+(o.unit?'<small>／'+o.unit+'</small>':''):'無料'}</span></label>`;
+  }).join('');
+  document.querySelectorAll('#rqList input').forEach(i=>i.onchange=rqSum);
+  rqSum();rqShowSent();
+}
+function rqPicked(){return [...document.querySelectorAll('#rqList input:checked')].map(i=>HL_OPTIONS.find(o=>o.id===i.value)).filter(Boolean)}
+function rqSum(){
+  const t=rqTier(),pk=rqPicked();
+  const total=pk.reduce((a,o)=>a+o.price[t],0);
+  $('rqTotal').innerHTML=yen(total)+'<small>円</small>';
+  $('rqSend').disabled=!pk.length;
+  return total;
+}
+function rqShowSent(){
+  const nx=rqNext(),day=nx?nx.day:null;
+  const mine=(lastMsgs||[]).filter(m=>m.kind==='request'&&(m.day||null)===day)
+    .sort((a,b)=>(b.at?.toMillis?.()||9e15)-(a.at?.toMillis?.()||9e15));
+  if(!mine.length){$('rqSent').classList.add('hide');return}
+  const m=mine[0];
+  $('rqSent').innerHTML='<b>送信済み</b>\n'+esc((m.items||[]).map(x=>'・'+x.name+'（'+(x.price?yen(x.price)+'円':'無料')+'）').join('\n'))
+    +(m.note?'\n'+esc('メモ：'+m.note):'')+'\n'+esc('追加の料金：'+yen(m.total||0)+'円');
+  $('rqSent').classList.remove('hide');
+}
+$('rqSend').onclick=async()=>{
+  const t=rqTier(),pk=rqPicked();if(!pk.length)return;
+  const nx=rqNext(),day=nx?nx.day:null,note=$('rqNote').value.trim();
+  const items=pk.map(o=>({id:o.id,name:o.name,price:o.price[t]}));
+  const total=items.reduce((a,x)=>a+x.price,0);
+  const text='【ご希望】'+(day?fmtDay(day)+' の訪問':'次回の訪問')+'\n'
+    +items.map(x=>'・'+x.name+'（'+(x.price?yen(x.price)+'円':'無料')+'）').join('\n')
+    +(note?'\nメモ：'+note:'')+'\n追加の料金：'+yen(total)+'円（税込）';
+  $('rqSend').disabled=true;
+  try{
+    const mRef=await db.collection('messages').add({uid:me.uid,from:'client',fromName:meDoc.name||'',text,textTr:null,
+      kind:'request',day,items,total,note,freq:t+1,at:TS()});
+    hlNotify('message',mRef.id);
+    document.querySelectorAll('#rqList input').forEach(i=>i.checked=false);$('rqNote').value='';rqSum();
+    toast('事務局に送信しました');
+  }catch(e){toast('送信に失敗しました');console.error(e);$('rqSend').disabled=false}
+};
 
 /* reports */
 function reportCard(r,withDate){
@@ -318,6 +413,7 @@ function renderReports(){
 /* chat */
 function renderChat(msgs){
   lastMsgs=msgs;
+  try{rqShowSent()}catch(e){}
   msgs.sort((a,b)=>(a.at?.toMillis?.()||9e15)-(b.at?.toMillis?.()||9e15));
   $('chatBox').innerHTML=msgs.map(m=>{
     const mine=m.from==='client';
