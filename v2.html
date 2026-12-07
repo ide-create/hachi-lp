@@ -54,31 +54,34 @@ h2{font-family:var(--hd);font-weight:700;font-size:clamp(24px,3.3vw,36px);line-h
 .ctr{text-align:center}.ctr .sl{margin:0 auto}
 /* MVV : typewriter on paper */
 .film{padding:0;position:relative;overflow:hidden;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.film .stage{min-height:min(78vh,600px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 22px 90px;position:relative}
-.film .tag{font-family:var(--en);font-weight:600;font-size:19px;letter-spacing:.36em;color:var(--gold);opacity:0;transition:opacity .5s;padding-left:.36em}
+.film .stage{min-height:calc(100svh - 98px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 22px 90px;position:relative}
+.film .tag{font-family:var(--en);font-weight:600;font-size:clamp(18px,2.4vw,28px);letter-spacing:.36em;color:var(--gold);opacity:0;transition:opacity .5s;padding-left:.36em}
 .film .tag.on{opacity:1}
-.film .tw{font-family:var(--hd);font-weight:700;font-size:clamp(23px,4.4vw,46px);line-height:1.65;min-height:3.4em;margin-top:18px;max-width:18em;letter-spacing:.06em;color:var(--ink)}
+.film .tw{font-family:var(--hd);font-weight:700;font-size:clamp(25px,6.4vw,76px);line-height:1.55;min-height:4.8em;margin-top:22px;max-width:none;letter-spacing:.06em;color:var(--ink)}
 .film .tw.sm{min-height:0}
+@media(max-width:700px){.film .tw{font-size:8.8vw;min-height:6.4em;line-height:1.5}.film .tw.sm{font-size:7.4vw}}
 .film .tw em{font-style:normal;background:linear-gradient(transparent 64%,var(--yel) 64%)}
 .film .cur{display:inline-block;width:2px;height:1.05em;background:var(--gold);margin-left:.1em;vertical-align:-.12em;animation:bl .9s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.film .vals{display:none;grid-template-columns:repeat(5,1fr);gap:clamp(4px,2vw,22px);margin-top:30px;width:min(100%,800px)}
+.film .vals{display:none;grid-template-columns:repeat(5,1fr);gap:clamp(4px,2vw,26px);margin-top:36px;width:min(100%,1000px)}
 .film .vals.on{display:grid}
 .film .v{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .film .v.on{opacity:1;transform:none}
-.hex{width:clamp(50px,11.5vw,96px);aspect-ratio:104/116;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:600;font-size:clamp(28px,6vw,54px);color:var(--gold);line-height:1}
+.hex{width:clamp(56px,13vw,132px);aspect-ratio:104/116;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:600;font-size:clamp(32px,7.4vw,76px);color:var(--gold);line-height:1}
 .hex:before{content:"";position:absolute;inset:0;background:var(--gold2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .hex:after{content:"";position:absolute;inset:1.5px;background:#FFFBEF;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .film .hex span{position:relative;z-index:1}
-.film .v b{display:block;font-family:var(--en);font-weight:600;font-size:clamp(13px,2.4vw,21px);margin-top:8px;letter-spacing:.06em;color:var(--ink)}
-.film .v small{display:block;font-size:clamp(10px,1.7vw,13px);color:var(--ink2);font-weight:700}
+.film .v b{display:block;font-family:var(--en);font-weight:600;font-size:clamp(13px,2.7vw,28px);margin-top:8px;letter-spacing:.06em;color:var(--ink)}
+.film .v small{display:block;font-size:clamp(10px,1.8vw,16px);color:var(--ink2);font-weight:700}
 .film .bar{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:8px}
 .film .bar i{width:34px;height:2px;background:var(--line)}
 .film .bar i.on{background:var(--gold)}
+.film .dn{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:26px;font-family:var(--en);font-weight:600;font-size:13px;letter-spacing:.3em;color:var(--sub);writing-mode:vertical-rl}
+.film .dn:after{content:"";display:block;width:1px;height:38px;background:var(--gold);margin:8px auto 0}
 /* base */
 .base{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:38px}
 .base div{text-align:center;font-weight:700;font-size:14px}
-.base .hex{width:100%;max-width:104px}
+.base .hex{width:100%;max-width:104px;font-size:0}
 .base .hex:before{background:var(--gold2)}.base .hex:after{background:#fff;inset:1.5px}
 .base .hex svg{position:relative;z-index:1;width:42%;height:42%;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .base div>span{display:block;margin-top:8px}
@@ -185,18 +188,6 @@ footer a:hover{color:#fff}
 </div></header>
 
 <main id="top">
-<div class="hero">
-  <video src="film/hero-film.mp4" poster="film/hero-film.jpg" autoplay muted loop playsinline preload="metadata" id="hv"></video>
-  <img class="bee" src="logo.png" alt="Hachi Life">
-  <div class="wrap">
-    <span class="pill">NAGOYA HOUSEKEEPING</span>
-    <h1><span>家事は、ハチライフに。</span><br><span>あなたは、<em>あなたの時間</em>を。</span></h1>
-    <p class="lead">子育てや家事で時間が足りない、主婦と共働きの方へ。在日フィリピン人のスタッフが、毎週同じ曜日・同じ時間に伺います。お子さまは、家で自然に英語にふれられます。</p>
-    <div class="chips"><span>担当はいつも同じ人</span><span>会話は英語</span><span>1回4時間</span><span>月54,500円〜</span></div>
-    <div class="cta"><a class="btn y" href="request.html">ご相談・資料請求（無料）</a><a class="btn w" href="#price">料金を見る</a></div>
-  </div>
-</div>
-
 <section class="film" id="mvv" aria-label="ミッション・ビジョン・バリュー">
     <div class="stage">
     <span class="tag" id="tag">MISSION</span>
@@ -209,9 +200,22 @@ footer a:hover{color:#fff}
       <div class="v"><div class="hex"><span>I</span></div><b>Inspire</b><small>未来を広げる</small></div>
     </div>
     <div class="bar"><i></i><i></i><i></i></div>
+    <a class="dn" href="#hero" aria-label="下へ">SCROLL</a>
   </div>
   <noscript><div style="padding:40px 22px;text-align:center">ミッション：主婦と女性、そして子どもの未来を助けたい。／ビジョン：名古屋一、主婦と女性を助け、子どもの未来を支える会社。</div></noscript>
 </section>
+
+<div class="hero" id="hero">
+  <video src="film/hero-film.mp4" poster="film/hero-film.jpg" autoplay muted loop playsinline preload="metadata" id="hv"></video>
+  <img class="bee" src="logo.png" alt="Hachi Life">
+  <div class="wrap">
+    <span class="pill">NAGOYA HOUSEKEEPING</span>
+    <h1><span>家事は、ハチライフに。</span><br><span>あなたは、<em>あなたの時間</em>を。</span></h1>
+    <p class="lead">子育てや家事で時間が足りない、主婦と共働きの方へ。在日フィリピン人のスタッフが、毎週同じ曜日・同じ時間に伺います。お子さまは、家で自然に英語にふれられます。</p>
+    <div class="chips"><span>担当はいつも同じ人</span><span>会話は英語</span><span>1回4時間</span><span>月54,500円〜</span></div>
+    <div class="cta"><a class="btn y" href="request.html">ご相談・資料請求（無料）</a><a class="btn w" href="#price">料金を見る</a></div>
+  </div>
+</div>
 
 <section class="area" id="area">
   <video src="film/s-street.mp4" poster="film/s-street.jpg" muted loop playsinline preload="none" class="bgv"></video>
@@ -361,11 +365,12 @@ document.querySelectorAll('.sc video,.bgv').forEach(v=>vo.observe(v));
 (()=>{
   const tag=document.getElementById('tag'),tw=document.getElementById('tw'),vals=document.getElementById('vals'),bars=[...document.querySelectorAll('.film .bar i')],film=document.getElementById('mvv');
   const scenes=[
-    {tag:'MISSION',text:'主婦と女性、そして\n[子どもの未来]を助けたい。'},
-    {tag:'VISION',text:'[名古屋一]、主婦と女性を助け、\n子どもの未来を支える会社。'},
-    {tag:'VALUES',text:'大切にする、5つのこと。',vals:true}
+    {tag:'MISSION',text:'主婦と女性、そして\n[子どもの未来]を助けたい。',m:'主婦と女性、そして\n[子どもの未来]を\n助けたい。'},
+    {tag:'VISION',text:'[名古屋一]、\n主婦と女性を助け、\n子どもの未来を支える会社。',m:'[名古屋一]、\n主婦と女性を助け、\n子どもの未来を\n支える会社。'},
+    {tag:'VALUES',text:'大切にする、5つのこと。',m:'大切にする、\n5つのこと。',vals:true}
   ];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(matchMedia('(max-width:700px)').matches)scenes.forEach(x=>{if(x.m)x.text=x.m;});
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   let run=0,visible=false,started=false;
   const html=(t,n)=>{ // first n visible chars, [..] = highlight
@@ -404,7 +409,7 @@ document.querySelectorAll('.sc video,.bgv').forEach(v=>vo.observe(v));
       }
     }
   }
-  new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;if(visible&&!started){started=true;play();}}),{threshold:.35}).observe(film);
+  new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;if(visible&&!started){started=true;play();}}),{threshold:.2}).observe(film);
 })();
 </script>
 </body>
