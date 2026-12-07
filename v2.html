@@ -214,7 +214,7 @@ footer a:hover{color:#fff}
 <div class="hero" id="hero">
   <video src="film/s-dawn.mp4" poster="film/s-dawn.jpg" autoplay muted playsinline preload="auto" id="hv"></video>
   <div class="wrap">
-    <h1 id="tw" aria-label="名古屋で一番、主婦と女性を助けたい。"><span>名古屋で一番、</span><br><span>主婦と女性を</span><span>助けたい。</span></h1>
+    <h1 id="tw" aria-label="名古屋で一番、主婦と女性を助ける。"><span>名古屋で一番、</span><br><span>主婦と女性を</span><span>助ける。</span></h1>
     <p class="hs">名古屋の家事代行<i></i>月54,500円〜</p>
     <div class="cta"><a class="btn y" href="request.html">ご相談・資料請求（無料）</a><a class="btn w" href="#price">料金を見る</a></div>
   </div>
@@ -388,7 +388,7 @@ function on(){const r=stg.getBoundingClientRect(),vh=innerHeight,inV=r.top<vh&&r
 addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();})();
 // opening line : typed once
 (()=>{const h=document.getElementById('tw'),hero=document.getElementById('hero');
-const sm=matchMedia('(max-width:700px)').matches,t=sm?'[名古屋で一番]、\n主婦と女性を\n助けたい。':'[名古屋で一番]、\n主婦と女性を助けたい。';
+const sm=matchMedia('(max-width:700px)').matches,t=sm?'[名古屋で一番]、\n主婦と女性を\n助ける。':'[名古屋で一番]、\n主婦と女性を助ける。';
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){hero.classList.add('done');return;}
 const html=n=>{let o='',c=0,em=false;for(const ch of t){if(ch==='['){o+='<em>';em=true;continue;}if(ch===']'){o+='</em>';em=false;continue;}if(c>=n)break;o+=ch==='\n'?'<br>':ch;c++;}if(em)o+='</em>';return o;};
 const p=[...t.replace(/[\[\]]/g,'')],wait=ms=>new Promise(r=>setTimeout(r,ms));
