@@ -38,6 +38,12 @@ header.ov .btn{background:var(--yel);color:var(--ink)}
 .hd .wm{display:none;font-family:var(--en);font-weight:600;font-size:27px;letter-spacing:.14em;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 header.ov .lg img{display:none}header.ov .wm{display:block}
 .hero{margin-top:-67px}
+/* opening : logo, then the film */
+#intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity 1.5s ease,visibility 1.5s}
+#intro img{width:min(46vw,250px);height:auto;opacity:0;transform:translateY(14px) scale(.96);transition:opacity 1s ease,transform 1.2s ease}
+#intro.in img{opacity:1;transform:none}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+#intro.out img{transform:scale(1.08);transition:transform 1.6s ease}
 /* hero : sky + one line */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:left;color:#fff;overflow:hidden;background:#1b1612}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -216,6 +222,7 @@ footer a:hover{color:var(--ink)}
 <main id="top">
 
 
+<div id="intro"><img src="logo.png" alt="Hachi Life（ハチライフ）"></div>
 <div class="hero" id="hero">
   <video src="film/s-dawn.mp4?v=2" poster="film/s-dawn.jpg" autoplay muted loop playsinline preload="auto" id="hv"></video>
   <div class="wrap">
@@ -399,10 +406,13 @@ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
 // opening line : typed once
 (()=>{const h=document.getElementById('tw'),hero=document.getElementById('hero');
 const sm=matchMedia('(max-width:700px)').matches,t=sm?'[名古屋で一番]、\n主婦と女性を\n助ける。':'[名古屋で一番]、\n主婦と女性を助ける。';
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){hero.classList.add('done');return;}
+const intro=document.getElementById('intro'),hv=document.getElementById('hv');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();hero.classList.add('done');return;}
 const html=n=>{let o='',c=0,em=false;for(const ch of t){if(ch==='['){o+='<em>';em=true;continue;}if(ch===']'){o+='</em>';em=false;continue;}if(c>=n)break;o+=ch==='\n'?'<br>':ch;c++;}if(em)o+='</em>';return o;};
 const p=[...t.replace(/[\[\]]/g,'')],wait=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{h.innerHTML='';await wait(600);
+(async()=>{h.innerHTML='';requestAnimationFrame(()=>intro.classList.add('in'));await wait(2300);
+try{hv.currentTime=0;hv.play().catch(()=>{});}catch(e){}
+intro.classList.add('out');await wait(1500);
 for(let i=1;i<=p.length;i++){h.innerHTML=html(i)+'<span class="cur"></span>';const ch=p[i-1];await wait(ch==='、'||ch==='。'||ch==='\n'?360:110);}
 hero.classList.add('done');await wait(2400);const c=h.querySelector('.cur');if(c)c.remove();})();})();
 </script>
