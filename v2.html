@@ -35,7 +35,8 @@ header{transition:background .35s,border-color .35s,color .35s}
 header.ov{background:linear-gradient(180deg,rgba(20,15,10,.6),rgba(20,15,10,0));border-bottom:0;padding-bottom:1px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
 header.ov nav a{text-shadow:0 1px 8px rgba(0,0,0,.5)}header.ov nav a:hover{color:var(--yel)}
 header.ov .btn{background:var(--yel);color:var(--ink)}
-header.ov .lg img{background:#FFFBF0;border-radius:14px;padding:3px 8px}
+.hd .wm{display:none;font-family:var(--en);font-weight:600;font-size:27px;letter-spacing:.14em;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+header.ov .lg img{display:none}header.ov .wm{display:block}
 .hero{margin-top:-67px}
 /* hero : sky + one line */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:left;color:#fff;overflow:hidden;background:#1b1612}
@@ -207,7 +208,7 @@ footer a:hover{color:var(--ink)}
 <body>
 <div class="smp">これは新しいデザインのサンプルです（公開中のサイトは変わっていません）</div>
 <header><div class="wrap hd">
-  <a class="lg" href="#top"><img src="logo.png" alt="Hachi Life"></a>
+  <a class="lg" href="#top"><img src="logo.png" alt="Hachi Life"><span class="wm" aria-hidden="true">Hachi Life</span></a>
   <nav><a href="#service">サービス</a><a href="#price">料金</a><a href="#trust">安心</a><a href="#flow">ご利用の流れ</a><a href="#faq">よくあるご質問</a></nav>
   <a class="btn s" href="request.html">ご相談・資料請求</a>
 </div></header>
