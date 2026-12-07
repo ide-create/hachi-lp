@@ -98,6 +98,31 @@ h2{font-family:var(--hd);font-weight:700;font-size:clamp(24px,3.3vw,36px);line-h
 .sc figcaption b{font-family:var(--hd);font-weight:700;font-size:17px;display:block;letter-spacing:.04em}
 .sc figcaption span{font-size:13.5px;color:var(--ink2);line-height:1.75;display:block}
 @media(max-width:820px){.sc{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}.sc video{aspect-ratio:16/11}}
+/* scroll stage */
+.stg{position:relative;height:400vh;background:#1b1612}
+.stg .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+.sd{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.sd.on{opacity:1;visibility:visible}
+.sd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease-out}
+.sd.on video{transform:scale(1)}
+.sd:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,10,.2) 0%,rgba(20,15,10,.08) 40%,rgba(20,15,10,.78) 100%)}
+.sd .tx{position:absolute;z-index:2;left:max(22px,calc((100vw - 1080px)/2 + 22px));right:22px;bottom:112px;max-width:540px}
+.sd .tx>*{opacity:0;transform:translateY(14px);transition:opacity .9s ease .25s,transform .9s ease .25s}
+.sd.on .tx>*{opacity:1;transform:none}
+.sd.on .tx>*:nth-child(2){transition-delay:.38s}.sd.on .tx>*:nth-child(3){transition-delay:.5s}.sd.on .tx>*:nth-child(4){transition-delay:.62s}
+.sd .ey{color:var(--yel)}
+.sd h2{text-shadow:0 2px 16px rgba(0,0,0,.45);margin:8px 0 12px}
+.sd p{color:#f1e9d8;text-shadow:0 1px 10px rgba(0,0,0,.45);max-width:30em}
+.sd .wd{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sd .wd span{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:3px 16px;font-weight:700;font-size:14px;background:rgba(0,0,0,.2)}
+.sd .map{position:absolute;z-index:2;right:max(40px,calc((100vw - 1080px)/2 + 40px));top:50%;transform:translateY(-50%);width:min(380px,34vw);pointer-events:none}
+.sd .map svg{width:100%;height:auto;overflow:visible}
+.sd .map text{font-family:var(--en);font-size:14px;letter-spacing:.2em;fill:#fff}
+.stg .cnt{position:absolute;z-index:3;left:max(22px,calc((100vw - 1080px)/2 + 22px));bottom:calc(44px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:18px;font-family:var(--en);font-size:16px;letter-spacing:.12em}
+.stg .cbar{width:220px;max-width:40vw;height:1px;background:rgba(255,255,255,.3);position:relative}
+.stg .cbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--yel);width:25%;transition:width .8s ease}
+@media(max-width:820px){.sd video{object-position:var(--ox,50%) 50%}.sd .map{right:auto;left:50%;top:44%;transform:translate(-50%,-50%);width:min(300px,70vw)}.sd .tx{bottom:96px}}
+@media(prefers-reduced-motion:reduce){.sd,.sd video,.sd .tx>*{transition:none}}
 /* price */
 .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
 .pc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 24px 26px;text-align:center;position:relative;display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(43,33,24,.05)}
@@ -202,7 +227,7 @@ footer a:hover{color:#fff}
     <div class="bar"><i></i><i></i><i></i><i></i></div>
     <a class="dn" href="#hero" aria-label="下へ">SCROLL</a>
   </div>
-  <noscript><div style="padding:40px 22px;text-align:center">ミッション：主婦と女性、そして子どもの未来を助けたい。／ビジョン：名古屋一、主婦と女性を助け、子どもの未来を支える会社。</div></noscript>
+  <noscript><div style="padding:40px 22px;text-align:center">ミッション：主婦と女性、そして子どもの未来を助ける。／ビジョン：名古屋一、主婦と女性を助け、子どもの未来を支える会社。</div></noscript>
 </section>
 
 <div class="hero" id="hero">
@@ -217,22 +242,32 @@ footer a:hover{color:#fff}
   </div>
 </div>
 
-<section class="area" id="area">
-  <video src="film/s-street.mp4" poster="film/s-street.jpg" muted loop playsinline preload="none" class="bgv"></video>
-  <div class="wrap"><div class="ag">
-    <div>
-    <div class="ey rv">AREA</div>
-    <h2 class="rv">名古屋の5つの区に、伺います</h2>
-    <p class="rv" style="max-width:30em;color:#f1e9d8">地域をしぼっているので、毎週決まった時間に、同じ担当が伺えます。近くの地域も、まずはご相談ください。</p>
-    <div class="wards rv"><span>東区</span><span>千種区</span><span>昭和区</span><span>名東区</span><span>瑞穂区</span></div>
-    </div>
-    <div class="map rv"><svg viewBox="-10 -10 440 420" fill="none" stroke="#fff" stroke-width=".9" role="img" aria-label="名古屋の対応エリア">
+<div class="stg" id="area">
+  <div class="pin">
+    <div class="sd on">
+      <video style="--ox:50%" src="film/s-street.mp4" poster="film/s-street.jpg" muted loop playsinline preload="none"></video>
+      <div class="map"><svg viewBox="-10 -10 440 420" fill="none" stroke="#fff" stroke-width=".9" role="img" aria-label="名古屋の対応エリア">
       <circle cx="200" cy="200" r="46" opacity=".8"/><circle cx="200" cy="200" r="92" opacity=".6"/><circle cx="200" cy="200" r="140" opacity=".42"/><circle cx="200" cy="200" r="190" opacity=".26"/>
       <g stroke="none" fill="#FFD84D"><circle cx="200" cy="200" r="3.6"/><circle cx="168" cy="120" r="3"/><circle cx="262" cy="150" r="3"/><circle cx="330" cy="176" r="3"/><circle cx="214" cy="268" r="3"/><circle cx="176" cy="330" r="3"/></g>
       <g stroke="none"><text x="186" y="226" style="font-size:16px">NAGOYA</text><text x="104" y="110">HIGASHI</text><text x="272" y="144">CHIKUSA</text><text x="340" y="194">MEITO</text><text x="226" y="288">SHOWA</text><text x="188" y="352">MIZUHO</text></g>
     </svg></div>
-  </div></div>
-</section>
+      <div class="tx"><div class="ey">AREA</div><h2>名古屋の5つの区に、<br>伺います</h2><p>地域をしぼっているので、毎週決まった時間に、同じ担当が伺えます。</p><p class="wd"><span>東区</span><span>千種区</span><span>昭和区</span><span>名東区</span><span>瑞穂区</span></p></div>
+    </div>
+    <div class="sd">
+      <video style="--ox:38%" src="film/s-laundry.mp4" poster="film/s-laundry.jpg" muted loop playsinline preload="none"></video>
+      <div class="tx"><div class="ey">LAUNDRY</div><h2>干して、たたんで、<br>決まった場所へ</h2><p>たたみ方もしまう場所も、一度うかがえば、次からは何も言わなくて大丈夫です。（オプション）</p></div>
+    </div>
+    <div class="sd">
+      <video style="--ox:30%" src="film/s-sink.mp4" poster="film/s-sink.jpg" muted loop playsinline preload="none"></video>
+      <div class="tx"><div class="ey">KITCHEN</div><h2>水回りを、<br>毎回きちんと</h2><p>シンクも排水口も、毎週同じ担当が整えます。基本の料金に入っています。</p></div>
+    </div>
+    <div class="sd">
+      <video style="--ox:22%" src="film/s-sheet.mp4" poster="film/s-sheet.jpg" muted loop playsinline preload="none"></video>
+      <div class="tx"><div class="ey">BEDROOM</div><h2>帰ってきたら、<br>家がととのっている</h2><p>掃除機とベッドメイキング。お留守のあいだに終わります。（オプション）</p></div>
+    </div>
+    <div class="cnt"><span id="cn">01</span><span class="cbar"><i id="cb"></i></span><span>04</span></div>
+  </div>
+</div>
 
 <section id="service"><div class="wrap ctr">
   <div class="ey rv">SERVICE</div>
@@ -250,15 +285,7 @@ footer a:hover{color:#fff}
   <div class="free rv"><span><b>無料</b>担当の固定</span><span><b>無料</b>英語での会話</span><span><b>無料</b>鍵のお預かり</span><span><b>無料</b>アプリでの報告</span><span><b>無料</b>道具・洗剤・交通費</span></div>
 </div></section>
 
-<section class="scn"><div class="wrap ctr">
-  <div class="ey rv">SCENES</div>
-  <h2 class="rv">帰ってきたら、家がととのっている</h2>
-  <div class="sc">
-    <figure class="rv"><video src="film/s-towel.mp4" poster="film/s-towel.jpg" muted loop playsinline preload="none"></video><figcaption><b>洗濯と収納</b><span>干して、たたんで、決まった場所へ。（オプション）</span></figcaption></figure>
-    <figure class="rv"><video src="film/s-sink.mp4" poster="film/s-sink.jpg" muted loop playsinline preload="none"></video><figcaption><b>キッチンと水回り</b><span>シンクも排水口も、毎回きれいに。</span></figcaption></figure>
-    <figure class="rv"><video src="film/s-sheet.mp4" poster="film/s-sheet.jpg" muted loop playsinline preload="none"></video><figcaption><b>寝室</b><span>掃除機とベッドメイキング。（オプション）</span></figcaption></figure>
-  </div>
-</div></section>
+
 
 <section id="price"><div class="wrap ctr">
   <div class="ey rv">PRICE</div>
@@ -361,12 +388,19 @@ const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 // phone gets the vertical hero film
 if(matchMedia('(max-width:820px)').matches){const hv=document.getElementById('hv');hv.poster='film/hero-film-m.jpg';hv.src='film/hero-film-m.mp4';hv.play().catch(()=>{});}
 document.querySelectorAll('.sc video,.bgv').forEach(v=>vo.observe(v));
+// scroll stage : video changes as you scroll
+(()=>{const stg=document.getElementById('area'),sds=[...stg.querySelectorAll('.sd')],cn=document.getElementById('cn'),cb=document.getElementById('cb');let cur=-1;
+function on(){const r=stg.getBoundingClientRect(),vh=innerHeight,inV=r.top<vh&&r.bottom>0;
+  const i=Math.max(0,Math.min(sds.length-1,Math.floor((-r.top+vh*.5)/vh)));
+  if(i!==cur){cur=i;sds.forEach((s,k)=>s.classList.toggle('on',k===i));cn.textContent='0'+(i+1);cb.style.width=((i+1)/sds.length*100)+'%';}
+  sds.forEach((s,k)=>{const v=s.querySelector('video');if(k===i&&inV){if(v.paused)v.play().catch(()=>{});}else if(!v.paused)v.pause();});}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();})();
 // MVV typewriter film
 (()=>{
   const tag=document.getElementById('tag'),tw=document.getElementById('tw'),vals=document.getElementById('vals'),bars=[...document.querySelectorAll('.film .bar i')],film=document.getElementById('mvv');
   const scenes=[
     {tag:'HACHI LIFE',text:'[名古屋一]、\n主婦と女性を助けたい。',m:'[名古屋一]、\n主婦と女性を\n助けたい。'},
-    {tag:'MISSION',text:'主婦と女性、そして\n[子どもの未来]を助けたい。',m:'主婦と女性、そして\n[子どもの未来]を\n助けたい。'},
+    {tag:'MISSION',text:'主婦と女性、そして\n[子どもの未来]を助ける。',m:'主婦と女性、そして\n[子どもの未来]を\n助ける。'},
     {tag:'VISION',text:'[名古屋一]、\n主婦と女性を助け、\n子どもの未来を支える会社。',m:'[名古屋一]、\n主婦と女性を助け、\n子どもの未来を\n支える会社。'},
     {tag:'VALUES',text:'大切にする、5つのこと。',m:'大切にする、\n5つのこと。',vals:true}
   ];
