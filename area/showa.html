@@ -14,43 +14,44 @@
 <meta property="og:image" content="https://hachi-lp-eta.vercel.app/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FDFCF8;--cream:#F6F0DC;--line:rgba(31,28,23,.14);--ink:#1F1C17;--mut:#6A6356;--mut2:#8E8676;--green:#1F3B34;--green2:#172E28;--gold:#CDBA8C;--gold2:#A08A55;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--en:"Cormorant Garamond","Shippori Mincho",serif;color-scheme:light}
+:root{--bg:#FBF7EE;--cream:#F4ECD9;--line:#E9DFC8;--ink:#2B2118;--mut:#5d5043;--mut2:#8d7f6c;--green:#2B2118;--green2:#2B2118;--gold:#E3B65A;--gold2:#B07F22;--yel:#FFD84D;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--en:"Cormorant Garamond","Shippori Mincho",serif;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:var(--serif);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:2.1;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+body{font-family:var(--serif);font-weight:500;background:var(--bg);color:var(--ink);font-size:16px;line-height:2;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
-.top{background:rgba(253,252,248,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.top .in{max-width:1180px;margin:0 auto;padding:14px max(22px,env(safe-area-inset-right,0px)) 14px max(22px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top a{text-decoration:none}.brand{font-family:var(--en);font-weight:400;letter-spacing:.3em;font-size:17px;color:var(--ink);white-space:nowrap}
-.brand img{display:none}
-.btn{background:var(--green);color:#F4EFE3;font-family:var(--serif);font-weight:500;font-size:12.5px;letter-spacing:.16em;padding:10px 18px;white-space:nowrap;transition:background .3s}
-.btn:hover{background:#2B5248}
+.top{background:rgba(251,247,238,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .in{max-width:1080px;margin:0 auto;height:66px;padding:0 max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top a{text-decoration:none}.brand{display:flex;align-items:center;font-family:var(--en);font-weight:600;letter-spacing:.14em;font-size:20px;color:var(--ink);white-space:nowrap}
+.brand img{display:block;height:54px;width:auto}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-family:var(--serif);font-weight:700;font-size:13.5px;letter-spacing:.05em;padding:10px 20px;border-radius:99px;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:#000;transform:translateY(-1px)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-.crumb{font-size:11.5px;color:var(--mut2);padding:26px 0 0;letter-spacing:.08em}.crumb a{text-decoration:none;border-bottom:1px solid var(--line)}
-.eyeb{font-family:var(--en);font-weight:400;letter-spacing:.34em;font-size:13px;color:var(--gold2);margin-top:34px;text-transform:uppercase}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(23px,4.6vw,32px);line-height:1.8;letter-spacing:.1em;margin:10px 0 16px;text-wrap:balance}
-.meta{font-size:11.5px;color:var(--mut2);padding-bottom:24px;border-bottom:1px solid var(--line);letter-spacing:.08em}
-.lead{font-size:15px;margin:30px 0;padding:22px 26px;background:var(--cream);border-left:1px solid var(--gold2);color:#3A352D}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(19px,3.6vw,23px);line-height:1.8;letter-spacing:.1em;margin:58px 0 14px}
-h2::before{content:"";display:block;width:40px;height:1px;background:var(--gold2);margin-bottom:18px}
-h3{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.08em;margin:30px 0 6px}
-p{margin:0 0 18px;color:#3A352D}ul,ol{margin:0 0 20px 1.3em;color:#3A352D}li{margin-bottom:6px}
-b,strong{font-weight:600;color:var(--ink)}
-table{width:100%;border-collapse:collapse;margin:10px 0 24px;font-size:14px;border-top:1px solid var(--gold)}
-th,td{border-bottom:1px solid var(--line);padding:13px 12px;text-align:left;vertical-align:top;line-height:1.8}th{font-weight:500;color:var(--gold2);letter-spacing:.1em;font-size:12.5px;white-space:nowrap}
-.note{font-size:12px;color:var(--mut2);line-height:1.9}
-.cta{margin:64px 0 20px;background:var(--green2);color:#D9E0DB;padding:44px 28px;text-align:center}
-.cta b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.12em;color:#F1ECE0;margin-bottom:10px;line-height:1.7}
-.cta p{font-size:13.5px;margin-bottom:22px;color:#B9C6C0}.cta a.btn{display:inline-block;background:transparent;border:1px solid #F1ECE0;color:#F1ECE0;font-size:13px;letter-spacing:.2em;padding:15px 34px;text-decoration:none}
-.cta a.btn:hover{background:#F1ECE0;color:var(--green2)}
-.cta .tel{display:block;margin-top:18px;font-family:var(--en);font-size:15px;letter-spacing:.12em;color:#B9C6C0}
-.rel{margin:46px 0}.rel h3{margin-top:0}.rel a{display:block;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;transition:padding .3s}.rel a:first-of-type{border-top:1px solid var(--gold)}.rel a:hover{padding-left:12px}
-footer{background:var(--green2);color:#B9C6C0;font-size:11.5px;text-align:center;padding:38px 22px;line-height:2.1;letter-spacing:.08em;margin-top:60px}footer a{text-decoration:none;border-bottom:1px solid rgba(241,236,224,.3)}
-html[lang=en] body{font-family:var(--en);font-size:18.5px;line-height:1.8;letter-spacing:.01em;font-weight:500}html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:var(--en);letter-spacing:.03em;line-height:1.4}html[lang=en] table{font-size:16.5px}html[lang=en] th{font-size:14px}html[lang=en] .lead{font-size:18px}html[lang=en] .cta p{font-size:16px}html[lang=en] .note,html[lang=en] footer,html[lang=en] .crumb,html[lang=en] .meta{font-size:14px}
+.crumb{font-size:12px;color:var(--mut2);padding:26px 0 0;letter-spacing:.06em}.crumb a{text-decoration:none;border-bottom:1px solid var(--line)}
+.eyeb{font-family:var(--en);font-weight:600;letter-spacing:.3em;font-size:15px;color:var(--gold2);margin-top:34px;text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(24px,4.8vw,34px);line-height:1.7;letter-spacing:.06em;margin:8px 0 16px;text-wrap:balance}
+.meta{font-size:12px;color:var(--mut2);padding-bottom:24px;border-bottom:1px solid var(--line);letter-spacing:.06em}
+.lead{font-size:15.5px;margin:30px 0;padding:22px 26px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:14px;color:var(--mut)}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(20px,3.8vw,25px);line-height:1.7;letter-spacing:.05em;margin:58px 0 14px}
+h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--yel);margin-bottom:18px}
+h3{font-family:var(--serif);font-weight:700;font-size:17.5px;letter-spacing:.05em;margin:30px 0 6px}
+p{margin:0 0 18px;color:var(--mut)}ul,ol{margin:0 0 20px 1.3em;color:var(--mut)}li{margin-bottom:6px}
+b,strong{font-weight:700;color:var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 24px;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:13px 14px;text-align:left;vertical-align:top;line-height:1.8}tr:last-child th,tr:last-child td{border-bottom:0}th{font-weight:700;color:var(--gold2);letter-spacing:.06em;font-size:13px;white-space:nowrap;background:#FFFBEF}
+.note{font-size:12.5px;color:var(--mut2);line-height:1.9}
+.cta{margin:64px 0 20px;background:#fff;border:1px solid var(--gold);border-radius:24px;color:var(--mut);padding:44px 28px;text-align:center;box-shadow:0 18px 50px rgba(120,90,30,.1)}
+.cta b{display:block;font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.06em;color:var(--ink);margin-bottom:10px;line-height:1.7}
+.cta p{font-size:14px;margin-bottom:22px;color:var(--mut)}.cta a.btn{display:inline-block;background:var(--yel);border:0;color:var(--ink);font-size:15px;letter-spacing:.05em;padding:14px 30px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.cta a.btn:hover{background:#ffe27a;color:var(--ink)}
+.cta .tel{display:block;margin-top:18px;font-family:var(--en);font-weight:600;font-size:18px;letter-spacing:.08em;color:var(--ink)}
+.rel{margin:46px 0}.rel h3{margin-top:0}.rel a{display:block;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;transition:padding .3s}.rel a:first-of-type{border-top:1px solid var(--gold)}.rel a:hover{padding-left:12px}
+footer{background:#fff;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;text-align:center;padding:38px 22px;line-height:2.1;letter-spacing:.05em;margin-top:60px}footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+html[lang=en] body{font-family:var(--en);font-size:19px;line-height:1.75;letter-spacing:.01em;font-weight:500}html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:var(--en);font-weight:600;letter-spacing:.02em;line-height:1.35}html[lang=en] table{font-size:17px}html[lang=en] th{font-size:15px}html[lang=en] .lead{font-size:18.5px}html[lang=en] .cta p{font-size:16.5px}html[lang=en] .note,html[lang=en] footer,html[lang=en] .crumb,html[lang=en] .meta{font-size:14.5px}html[lang=en] .btn{font-family:var(--en);font-weight:600;font-size:16px}
+@media(max-width:560px){th{white-space:normal}table{font-size:13.5px}th,td{padding:11px 9px}html[lang=en] table{font-size:15px}html[lang=en] th{font-size:13.5px}.top .in{height:62px}.brand img{height:50px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "昭和区の家事代行・家政婦サービス", "serviceType": "家事代行", "provider": {"@type": "LocalBusiness", "name": "Hachi Life（ハチライフ）", "telephone": "0565-42-5002", "url": "https://hachi-lp-eta.vercel.app/"}, "areaServed": {"@type": "AdministrativeArea", "name": "名古屋市昭和区"}, "description": "名古屋市昭和区の家事代行・家政婦サービス。毎回同じフィリピン人スタッフが訪問する定期プラン（週1〜3回・1回4時間・月54,500円〜税込・入会金0円）。2027年2月スタート、先行受付中。"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "昭和区でも利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、昭和区は対応エリアです。名古屋市の東区・千種区・昭和区・名東区・瑞穂区とその近郊でお伺いしています。"}}, {"@type": "Question", "name": "どんなことをお願いできますか？", "acceptedAnswer": {"@type": "Answer", "text": "お掃除（キッチン・浴室・トイレ・リビング）、洗濯物を干す・たたむ・片付け、日用品のお買い物の代行をお願いできます。料理・アイロンは含まれません。"}}, {"@type": "Question", "name": "料金はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "月額制で、週1回（1回4時間）月54,500円、週2回月109,000円、週3回月166,000円（いずれも税込）です。入会金は0円、交通費もかかりません。ご契約は年間契約で、1年ごとに更新します。"}}, {"@type": "Question", "name": "いつから始められますか？", "acceptedAnswer": {"@type": "Answer", "text": "2027年2月から訪問を開始します。現在は先行受付中で、資料請求・ご相談はウェブサイトから承っています。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "昭和区でも利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、昭和区は対応エリアです。名古屋市の東区・千種区・昭和区・名東区・瑞穂区とその近郊でお伺いしています。"}}, {"@type": "Question", "name": "どんなことをお願いできますか？", "acceptedAnswer": {"@type": "Answer", "text": "リビング・キッチン・浴室・トイレ・洗面台・玄関・窓拭きのお掃除が、月額に入っています。寝室、洗濯と収納、買い物補助などは、オプションで足せます。料理・アイロンは含まれません。"}}, {"@type": "Question", "name": "料金はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "月額制で、週1回（1回4時間）月54,500円、週2回月109,000円、週3回月166,000円（いずれも税込）です。入会金は0円、交通費もかかりません。寝室や洗濯などを足す場合は、オプションの料金（月1,000円〜）がかかります。ご契約は年間契約で、1年ごとに更新します。"}}, {"@type": "Question", "name": "いつから始められますか？", "acceptedAnswer": {"@type": "Answer", "text": "2027年2月から訪問を開始します。現在は先行受付中で、資料請求・ご相談はウェブサイトから承っています。"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hachi Life", "item": "https://hachi-lp-eta.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "対応エリア", "item": "https://hachi-lp-eta.vercel.app/area/"}, {"@type": "ListItem", "position": 3, "name": "昭和区の家事代行", "item": "https://hachi-lp-eta.vercel.app/area/showa.html"}]}</script>
 
 <!-- Google tag (GA4) -->
@@ -68,7 +69,7 @@ html[lang=en] body{font-family:var(--en);font-size:18.5px;line-height:1.8;letter
 <script src="/track.js" defer></script>
 </head>
 <body>
-<div class="top"><div class="in"><a class="brand" href="../"><img src="../portal/icons/mark-160.png" alt="">HACHI LIFE</a><a class="btn" href="../request.html">資料請求</a></div></div>
+<div class="top"><div class="in"><a class="brand" href="../"><img src="/logo.png" alt="Hachi Life（ハチライフ）"></a><a class="btn" href="../request.html">資料請求</a></div></div>
 <main class="wrap">
 <div class="crumb"><a href="../">Hachi Life</a> ＞ <a href="index.html">対応エリア</a> ＞ 昭和区の家事代行</div>
 <div class="eyeb">AREA</div>
@@ -87,18 +88,18 @@ html[lang=en] body{font-family:var(--en);font-size:18.5px;line-height:1.8;letter
 
 <h2>お願いできること</h2>
 <table>
-<tr><th>お掃除</th><td>キッチン・浴室・トイレ・リビングなど</td></tr>
-<tr><th>洗濯</th><td>洗濯物を干す・たたむ・片付け</td></tr>
-<tr><th>お買い物</th><td>日用品のお買い物の代行（実費は別途精算）</td></tr>
-<tr><th>含まないもの</th><td>料理・アイロン</td></tr>
+<tr><th>月額に入るお掃除</th><td>リビング・キッチン・浴室・トイレ・洗面台・玄関・窓拭き</td></tr>
+<tr><th>オプション（月額）</th><td>寝室・子ども部屋・そのほかのお部屋（各1,000円）、ペットのケージ（2,000円）、洗濯と収納（3,000円）、ゴミ出し（1,000円）</td></tr>
+<tr><th>オプション（1回）</th><td>買い物補助（500円・週3回は無料）、年末の大掃除（20,000円）</td></tr>
+<tr><th>含まないもの</th><td>料理・アイロン・お子さまのお預かり・介護や医療行為</td></tr>
 </table>
 
 <h2>料金（税込）</h2>
 <table>
 <tr><th>プラン</th><th>訪問回数</th><th>月額</th></tr>
-<tr><td>SELECT（週1回）</td><td>月4回（1回4時間）</td><td>54,500円</td></tr>
-<tr><td>EXECUTIVE（週2回）</td><td>月8回（1回4時間）</td><td>109,000円</td></tr>
-<tr><td>PLATINUM（週3回）</td><td>月12回（1回4時間）</td><td>166,000円</td></tr>
+<tr><td>週1回</td><td>月4回（1回4時間）</td><td>54,500円</td></tr>
+<tr><td>週2回</td><td>月8回（1回4時間）</td><td>109,000円</td></tr>
+<tr><td>週3回</td><td>月12回（1回4時間）</td><td>166,000円</td></tr>
 </table>
 <p class="note">1か月を4週として計算しています。昭和区でも、料金は同じです。</p>
 
@@ -114,9 +115,9 @@ html[lang=en] body{font-family:var(--en);font-size:18.5px;line-height:1.8;letter
 <h3>Q. 昭和区でも利用できますか？</h3>
 <p>はい、昭和区は対応エリアです。名古屋市の東区・千種区・昭和区・名東区・瑞穂区とその近郊でお伺いしています。</p>
 <h3>Q. どんなことをお願いできますか？</h3>
-<p>お掃除（キッチン・浴室・トイレ・リビング）、洗濯物を干す・たたむ・片付け、日用品のお買い物の代行をお願いできます。料理・アイロンは含まれません。</p>
+<p>リビング・キッチン・浴室・トイレ・洗面台・玄関・窓拭きのお掃除が、月額に入っています。寝室、洗濯と収納、買い物補助などは、オプションで足せます。料理・アイロンは含まれません。</p>
 <h3>Q. 料金はいくらですか？</h3>
-<p>月額制で、週1回（1回4時間）月54,500円、週2回月109,000円、週3回月166,000円（いずれも税込）です。入会金は0円、交通費もかかりません。ご契約は年間契約で、1年ごとに更新します。</p>
+<p>月額制で、週1回（1回4時間）月54,500円、週2回月109,000円、週3回月166,000円（いずれも税込）です。入会金は0円、交通費もかかりません。寝室や洗濯などを足す場合は、オプションの料金（月1,000円〜）がかかります。ご契約は年間契約で、1年ごとに更新します。</p>
 <h3>Q. いつから始められますか？</h3>
 <p>2027年2月から訪問を開始します。現在は先行受付中で、資料請求・ご相談はウェブサイトから承っています。</p>
 
@@ -137,7 +138,7 @@ html[lang=en] body{font-family:var(--en);font-size:18.5px;line-height:1.8;letter
 <a href="../column/ryokin-sentaku.html">家事代行の料金の考え方 週1・週2・週3回はどう選ぶ？</a>
 </div></main>
 <footer>
-  <b style="color:#F2C14E;letter-spacing:.14em">Hachi Life（ハチライフ）</b><br>
+  <b style="color:#8a6410;letter-spacing:.14em">Hachi Life（ハチライフ）</b><br>
   運営：サンエスサービス株式会社（外国人雇用30年）<br>
   名古屋市 東・千種・昭和・名東・瑞穂区とその近郊 ｜ TEL 0565-42-5002（平日 9:00–18:00）<br>
   <a href="../">定期プラン</a> ｜ <a href="index.html">対応エリア</a> ｜ <a href="../column/index.html">コラム一覧</a> ｜ <a href="../request.html">資料請求</a> ｜ <a href="../privacy.html">プライバシーポリシー</a>

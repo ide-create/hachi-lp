@@ -7,9 +7,9 @@
 <title>資料請求・ご相談 | Hachi Life（ハチライフ）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#FDFCF8;--cream:#F6F0DC;--line:rgba(31,28,23,.16);--ink:#1F1C17;--mut:#6A6356;--mut2:#8E8676;--green:#1F3B34;--green2:#172E28;--gold:#CDBA8C;--gold2:#A08A55;
+:root{--bg:#FBF7EE;--cream:#FFF6D6;--line:#E9DFC8;--ink:#2B2118;--mut:#5d5043;--mut2:#8d7f6c;--green:#2B2118;--green2:#2B2118;--gold:#E3B65A;--gold2:#B07F22;--yel:#FFD84D;
   --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--en:"Cormorant Garamond","Shippori Mincho",serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:2;font-size:15px;letter-spacing:.04em;-webkit-font-smoothing:antialiased;
@@ -51,6 +51,28 @@ button:disabled{opacity:.55;cursor:default}
 .done p{color:var(--mut);font-size:13.5px;margin-top:12px}
 .tel{text-align:center;margin-top:44px;color:var(--mut2);font-size:12px;line-height:2.1}
 .tel b{display:block;font-family:var(--en);font-weight:400;font-size:28px;letter-spacing:.14em;color:var(--ink)}
+/* new look */
+body{font-weight:500;font-size:15.5px;letter-spacing:.03em}
+header{padding:8px 0;border-bottom:1px solid var(--line)}
+.brand img{height:54px;width:auto;display:block}
+.en{font-weight:600;font-size:15px;letter-spacing:.3em}
+h1{font-weight:700;font-size:clamp(25px,5.6vw,34px);letter-spacing:.06em}
+.lead{font-size:14.5px}.lead b{font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 30px 40px;box-shadow:0 18px 50px rgba(120,90,30,.08)}
+@media(max-width:520px){.card{border:1px solid var(--line);padding:28px 18px 32px}}
+label{font-weight:700;font-size:14.5px;letter-spacing:.05em}
+label .req{color:#fff;background:var(--ink);border:0;border-radius:99px;font-size:11px;padding:2px 10px}
+label .opt{border-radius:99px;font-size:11px;padding:1px 10px}
+input[type=text],input[type=email],input[type=tel],select{border-radius:12px;background:#FFFDF8}
+input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(255,216,77,.45)}
+.radios label{border-radius:99px;font-weight:500;font-size:14.5px;padding:9px 18px}
+.radios input{accent-color:var(--gold2)}
+.radios label:has(input:checked){border-color:var(--gold2);background:var(--cream)}
+button{border-radius:99px;background:var(--yel);color:var(--ink);font-weight:700;font-size:16.5px;letter-spacing:.08em;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+button:hover{background:#ffe27a}
+.done .mark{border:0;background:var(--yel);color:var(--ink);font-weight:700}
+.done h2{font-weight:700;letter-spacing:.06em}
+.tel b{font-weight:600;font-size:32px;letter-spacing:.06em}
 </style>
 <!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFVD978D"></script>
@@ -69,7 +91,7 @@ button:disabled{opacity:.55;cursor:default}
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="./">HACHI LIFE</a>
+    <a class="brand" href="./"><img src="logo.png" alt="Hachi Life（ハチライフ）"></a>
     <a href="./">← トップへ戻る</a>
   </header>
 
@@ -97,11 +119,11 @@ button:disabled{opacity:.55;cursor:default}
       <option>その他名古屋市内</option><option>名古屋市外</option>
     </select>
 
-    <label>ご興味のあるプラン<span class="req">必須</span></label>
+    <label>ご興味のある回数<span class="req">必須</span></label>
     <div class="radios">
-      <label><input type="radio" name="plan" value="SELECT（週1回）" required>SELECT（週1回）</label>
-      <label><input type="radio" name="plan" value="EXECUTIVE（週2回）">EXECUTIVE（週2回）</label>
-      <label><input type="radio" name="plan" value="PLATINUM（週3回）">PLATINUM（週3回）</label>
+      <label><input type="radio" name="plan" value="週1回" required>週1回（月54,500円）</label>
+      <label><input type="radio" name="plan" value="週2回">週2回（月109,000円）</label>
+      <label><input type="radio" name="plan" value="週3回">週3回（月166,000円）</label>
       <label><input type="radio" name="plan" value="未定">まだ決めていない</label>
     </div>
 
