@@ -1,119 +1,130 @@
-import re,sys
+# Build en.html from index.html:  python3 tools/mk_en.py index.html en.html
+import re,sys,json
 src,dst=sys.argv[1],sys.argv[2]
 s=open(src,encoding='utf-8').read()
 T=[
 ('<html lang="ja">','<html lang="en">'),
-('<title>名古屋の家事代行・家政婦サービス｜HACHI LIFE（ハチライフ）プライベートハウスキーピング 月54,500円〜</title>','<title>Housekeeper in Nagoya for Expats &amp; Families | HACHI LIFE – from ¥54,500/month</title>'),
+('<title>名古屋の家事代行・家政婦サービス｜Hachi Life（ハチライフ）月54,500円〜</title>','<title>Housekeeper in Nagoya for Expats &amp; Families | Hachi Life – from ¥54,500 a month</title>'),
 ('<link rel="canonical" href="https://hachi-lp-eta.vercel.app/">','<link rel="canonical" href="https://hachi-lp-eta.vercel.app/en.html">'),
 ('<meta property="og:url" content="https://hachi-lp-eta.vercel.app/">','<meta property="og:url" content="https://hachi-lp-eta.vercel.app/en.html">'),
-('<meta property="og:title" content="名古屋の家事代行・家政婦｜HACHI LIFE（ハチライフ）月54,500円〜">','<meta property="og:title" content="Housekeeper in Nagoya | HACHI LIFE">'),
-('<meta property="og:description" content="担当固定のフィリピン人ハウスキーパーによる、名古屋のプライベートハウスキーピング。週1〜3回・1回4時間・入会金0円。">','<meta property="og:description" content="One dedicated English-speaking housekeeper, same day every week. From ¥54,500/month, no joining fee. Nagoya, starting February 2027.">'),
+('<meta property="og:title" content="名古屋の家事代行・家政婦｜Hachi Life（ハチライフ）月54,500円〜">','<meta property="og:title" content="Housekeeper in Nagoya | Hachi Life">'),
+('<meta property="og:description" content="名古屋で一番、主婦と女性を助ける。いつも同じフィリピン人スタッフによる定期の家事代行。週1〜3回・1回4時間・入会金0円。">','<meta property="og:description" content="The same English-speaking Filipino housekeeper, every week. 1–3 visits a week, 4 hours each, no joining fee.">'),
 ('<meta property="og:site_name" content="Hachi Life（ハチライフ）">','<meta property="og:site_name" content="Hachi Life">'),
-('aria-label="メニュー"','aria-label="Menu"'),
-('<a class="inq" href="request.html"><span class="w">お問い合わせ・</span>資料請求</a>','<a class="inq" href="request.html">Inquire</a>'),
-('<a class="lg" href="en.html">EN</a>','<a class="lg" href="./">JP</a>'),
-('<small>サービス内容</small>','<small>What we do</small>'),('<small>付帯サービス</small>','<small>Included with every plan</small>'),
-('<small>料金</small>','<small>Monthly fees</small>'),('<small>ご利用の流れ</small>','<small>How to start</small>'),
-('<small>基本情報</small>','<small>Company</small>'),('<small>ご相談・資料請求</small>','<small>Contact us</small>'),
-('<p>名古屋のプライベートハウスキーピング</p>','<p>Private Housekeeping in Nagoya</p>'),
-('<h2 class="jp">名古屋の住まいへ、<br>毎週、同じ担当が。</h2>','<h2 class="jp">To your home in Nagoya.<br>The same housekeeper, every week.</h2>'),
-('東区、千種区、昭和区、名東区、瑞穂区。家事、ゴミ出し、日用品の買い足しまで、暮らしにかかわることを一つの窓口でお引き受けします。','Higashi, Chikusa, Showa, Meito and Mizuho wards. Housekeeping, taking out the rubbish and restocking, handled through one contact.'),
-('干して、たたんで、しまうまで','Hung, folded and put away'),
-('洗濯物を干し、たたみ、ご家庭の決まった場所へしまいます。たたみ方もしまう場所も、一度うかがえば、次からは何も言わなくて大丈夫です。','We hang your laundry, fold it and put it back where it belongs. Tell us once how you like it done, and you never need to explain again.'),
-('詳しく見る','View more'),
-('水回りを、毎回きちんと','Kitchen and bath, properly, every visit'),
-('シンク、蛇口、天板、コンロまわり。毎週同じ担当が、ご家庭ごとの手順書に沿って整えます。毎回の指示も、立ち会いもいりません。','Sink, taps, worktops and hob. The same housekeeper follows a handbook written for your home. No instructions each time, and no need to be there.'),
-('寝室を、整えておく','A bedroom that is ready for you'),
-('シーツをかけ直し、寝室を整えます。お留守のあいだに終わり、お帰りのときには、すべてが済んでいます。','Fresh sheets on the bed and the room in order. The work is done while you are out, and finished by the time you come home.'),
-('空いた時間は、ご自身とご家族のために','The time you get back is yours'),
-('家事にかけていた時間が、ご家族と囲む食卓や、週末の朝に変わります。お留守のあいだにすべて終わるので、毎回の指示も、立ち会いもいりません。','Hours once spent on housework become dinner with your family or a slow weekend morning. Everything is done while you are out, with no instructions each time and no need to be there.'),
-('<h3 class="h">来て、掃除して、帰る。<br>そこで終わらせない。</h3>','<h3 class="h">Come, clean, leave.<br>We do not stop there.</h3>'),
-('一般的な家事代行は、訪問のたびに「点」で関わります。ハチライフは、同じ担当がご家庭を知り、家事だけでなく、ゴミ出しや買い足しまでを続けてお引き受けします。','Most cleaning services start from zero on every visit. At Hachi Life, one housekeeper gets to know your home and keeps looking after it: the housework, the rubbish and the restocking.'),
-('たたみ方もしまう場所も、一度うかがえば手順書に残します。','How you fold and where things go: tell us once and it stays in your handbook.'),
-('洗濯物を干す・取り込む','Hanging out and bringing in laundry'),('<li>たたむ</li>','<li>Folding</li>'),('ご家庭の決まった場所へしまう','Putting everything back in its place'),
-('毎週同じ担当が、同じ手順で。汚れをためません。','The same housekeeper, the same routine, every week. Nothing builds up.'),
-('キッチン（シンク、天板、コンロまわり）','Kitchen (sink, worktops, hob)'),('浴室と洗面','Bathroom and washbasin'),('<li>トイレ</li>','<li>Toilets</li>'),
-('寝室とお部屋を、整えておく','Bedrooms and living spaces, kept in order'),
-('お帰りのときには、すべてが済んでいます。','Everything is done by the time you are home.'),
-('ベッドメイキング、シーツのかけ直し','Bed making and changing sheets'),('リビングと寝室のお掃除','Cleaning the living room and bedrooms'),('1回4時間、ご家庭ごとの手順書に沿って','Four hours per visit, following your home handbook'),
-('ゴミ出しも、買い足しも、任せる','Rubbish and restocking, handled'),
-('「出さなければ」「買わなければ」を、暮らしからなくします。','No more "I need to take that out" or "I need to buy that".'),
-('日用品の在庫の確認と補充','Checking and restocking household supplies'),('お買い物の代行','Shopping on your behalf'),('ゴミ出し（すべてのプラン）','Taking out the rubbish (every plan)'),
-('ご要望は、アプリでひとこと','One line in the app is enough'),
-('お客様専用のアプリから、担当と日本人の責任者に直接届きます。','Your message goes straight to your housekeeper and our Japanese manager.'),
-('「洗剤がそろそろない」「今週は寝室を念入りに」','"We are low on detergent." "Extra care in the bedroom this week, please."'),('毎回の作業のご報告と、施錠の写真','A report after every visit, with a photo of the locked door'),('日本語でも、英語でも','In English or Japanese'),
-('家事のない時間を、毎週つくる','Time without housework, every week'),
-('お支払いいただいているのは、ご自身とご家族の時間です。','What you are paying for is time for yourself and your family.'),
-('<li>お留守のあいだに、すべて終わります</li>','<li>Everything is done while you are out</li>'),('<li>毎回の指示も、立ち会いもいりません</li>','<li>No instructions each time, no need to be there</li>'),('<li>作業のご報告は、アプリに届きます</li>','<li>A report of each visit arrives in your app</li>'),
-('※ ゴミ出しは、すべてのプランに含まれます。日用品の補充は、EXECUTIVE と PLATINUM に含まれます。補充で生じる品物の代金は、お客様のご負担です。アイロンがけ、お料理、お子さまの見守り、介護・医療行為は、お受けしておりません。','* Taking out the rubbish is included in every plan. Restocking is included in EXECUTIVE and PLATINUM. The cost of items bought for restocking is charged to you at cost. We do not offer ironing, cooking, childminding, nursing care or medical care.'),
-('<h3 class="h">あわせて、お約束すること</h3>','<h3 class="h">Also included, and promised</h3>'),
-('<p class="lead">担当固定と英語のある暮らしは、すべてのプランに。金曜仕上げは EXECUTIVE からお付けします。</p>','<p class="lead">The same housekeeper and English at home come with every plan. Friday finish is included from EXECUTIVE.</p>'),
-('alt="夕方の光が入る、整ったリビング"','alt="A tidy living room in evening light"'),('alt="ベッドにシーツをかける担当"','alt="A housekeeper spreading a sheet over a bed"'),('alt="お子さまを抱いて絵本を読む時間"','alt="Reading a picture book with a child"'),
-('<h4>週末を、まるごと空ける</h4>','<h4>A weekend left completely free</h4>'),
-('EXECUTIVE と PLATINUM では、ご希望に応じて金曜の枠をご案内し、一週間分を仕上げます。土曜の朝は、家事がないところから始まります。','With EXECUTIVE and PLATINUM, we offer a Friday slot on request and finish the week\'s housework. Saturday morning starts with nothing left to do.'),
-('<h4>毎週、同じ担当が</h4>','<h4>The same housekeeper, every week</h4>'),
-('毎週同じ曜日に、同じ担当が伺います。ご家庭のやり方を覚えているので、ご説明は一度だけ。回を重ねるほど、任せられることが増えていきます。','The same housekeeper comes on the same day every week. She remembers how your household does things, so you only explain once. The more visits, the more you can hand over.'),
-('<h4>英語のある暮らし</h4>','<h4>English at home</h4>'),
-('担当はフィリピン出身。レッスンではなく、暮らしの中の自然な英語です。お子さまとの関わり方は、ご希望に合わせます。','Our housekeepers are from the Philippines. Not lessons, but natural English in daily life. How they interact with your children is up to you.'),
-('<b>722</b>点<span>フィリピンのTOEIC平均（日本は564点）</span><small>TOEIC Listening &amp; Reading 国・地域別平均スコア 2025年／ETS公表。受験者全体の平均で、担当個人の点数ではありません。</small>','<b>722</b><span>Average TOEIC score in the Philippines (Japan: 564)</span><small>TOEIC Listening &amp; Reading mean scores by country, 2025, published by ETS. An average of all test takers, not the score of an individual housekeeper.</small>'),
-('※ 金曜の枠には限りがあります。','* Friday slots are limited.'),
-('<h3 class="h">料金</h3>','<h3 class="h">Monthly fees</h3>'),
-('年間契約で、お支払いは月額です。入会金も、追加の費用もいただきません。1回4時間、1時間あたり約3,140円から（交通費込み・税込）。','An annual contract, paid monthly. No joining fee and no extras. Four hours per visit, from about ¥3,140 per hour (travel and tax included).'),
-('<div class="who">週1回 ・ 年間契約','<div class="who">Once a week · Annual contract'),('<div class="who">週2回 ・ 年間契約','<div class="who">Twice a week · Annual contract'),('<div class="who">週3回 ・ 年間契約','<div class="who">Three times a week · Annual contract'),
-('<small>円／月</small>','<small>yen / month</small>'),('<span class="rc">おすすめ</span>','<span class="rc">Recommended</span>'),
-('毎週1回 ・ 4時間','1 visit a week, 4 hours'),('毎週2回 ・ 各4時間','2 visits a week, 4 hours each'),('毎週3回 ・ 各4時間','3 visits a week, 4 hours each'),
-('家事をお任せする、はじめの一歩','A first step in handing over the housework'),('時間を取り戻すための一式','Everything you need to get your time back'),('平日の家事を、ほぼすべて','Nearly all your weekday housework'),
-('<li>担当固定のハウスキーパー</li>','<li>The same housekeeper every visit</li>'),('<li>洗濯、水回り、寝室とお部屋</li>','<li>Laundry, kitchen and bath, bedrooms and living spaces</li>'),
-('<li>訪問日の振替（月2回まで）</li>','<li>Rescheduling, up to twice a month</li>'),('<li>年末の大掃除（年1回）</li>','<li>A year-end deep clean, once a year</li>'),('<li>名古屋オルクス観戦ご招待（年2回）</li>','<li>Nagoya Orques ice hockey invitations, twice a year</li>'),('<li>英語での会話</li>','<li>Conversation in English</li>'),('<li>ゴミ出し</li>','<li>Taking out the rubbish</li>'),('<li>日用品の補充</li>','<li>Restocking household supplies</li>'),('<li>宅配、修理、点検の立ち会い</li>','<li>Waiting in for deliveries, repairs and inspections</li>'),('<li>金曜仕上げ（週末をまるごと空ける）</li>','<li>Friday finish, for a free weekend</li>'),('<li>アプリでのご要望とご報告</li>','<li>Requests and reports in the app</li>'),
-
-('※ すべて税込。ご契約は年間契約で、1年ごとに更新します。お買い物の代金は、実費を翌月にご精算します。訪問日の振替は、3日前までにアプリでお知らせください。空き状況により、ご希望に添えない場合があります。名古屋オルクスは、運営会社サンエスサービスが運営するアイスホッケーチームです。ホームゲームに、年2回・ご家族4名さままでご招待します。試合は、シーズンの日程からお選びいただきます。','* All prices include tax. Contracts run for one year and are renewed annually. Shopping is billed at cost the following month. Please request rescheduling in the app at least three days ahead; it is subject to availability. Nagoya Orques is an ice hockey team run by our operating company, Sanesu Service. We invite up to four family members to home games twice a year; you choose the games from the season schedule.'),
-('<h3 class="h">ご家庭をお預かりするということ</h3>','<h3 class="h">What it means to be trusted with your home</h3>'),
-('安心は、人柄ではなく仕組みでお約束します。','We promise safety through systems, not just good character.'),
-('<b>鍵のお預かり</b>','<b>Your keys</b>'),('鍵には管理番号だけを付け、ご住所やお名前は記しません。月に一度、鍵の現物を確認します。万一紛失した場合は、鍵の交換費用を当社が負担します。','Keys carry a control number only, never your name or address. We check every key once a month. If a key is ever lost, we pay for the lock to be replaced.'),
-('<b>毎回のご報告</b>','<b>A report every visit</b>'),('作業の内容と時間が、お客様専用のアプリに届きます。ご要望もアプリからいつでも。','What was done and how long it took arrives in your app. Send requests from the app at any time.'),
-('<b>お一人おひとりの声を、すぐに</b>','<b>Your voice, acted on quickly</b>'),('始まったばかりのサービスです。だからこそ、お一人おひとりの声をすぐに反映し、より良いサービスにしていきます。「ここをこうしてほしい」というご意見・ご要望を、いつでもお聞かせください。','We are a new service. That is exactly why we listen to each family and act on what you tell us right away. Please tell us anything you would like done differently, at any time.'),
-('<b>保険と日本語の窓口</b>','<b>Insured, with a local office</b>'),('賠償責任保険に加入したうえでサービスを始めます。ご契約とご相談は、日本語でお受けします。','Liability insurance will be in place before service begins. Contracts and enquiries are handled by our office in Nagoya.'),
-('<h3 class="h">ご利用までの流れ</h3>','<h3 class="h">How to start</h3>'),
-('<b>ご相談・資料請求</b>','<b>Get in touch</b>'),('フォームまたはお電話で。1営業日以内に担当よりご連絡します。','By form or phone. We reply within one business day.'),
-('<b>ご自宅でのお打ち合わせ</b>','<b>A visit to your home</b>'),('お住まいとご要望を伺い、プランと曜日を決めます。','We see your home, hear what you need, and agree a plan and a day.'),
-('<b>手順書の作成</b>','<b>Your home handbook</b>'),('ご家庭のやり方を一冊にまとめます。すべての作業は、ここから始まります。','We write down how your household does things. All our work starts from this.'),
-('<b>ご利用開始</b>','<b>Service begins</b>'),('初回は、責任者が同行します。2027年2月より。','Our manager accompanies the first visit. From February 2027.'),
-('<h3 class="h">ご利用をお考えの方へ</h3>','<h3 class="h">Thinking of joining us?</h3>'),
-('2027年2月の開始に向けて、先行でお受けしています。お伺いできる曜日と時間には限りがあります。まずはご相談ください。','We are taking early enquiries ahead of our February 2027 start. Available days and times are limited, so please get in touch first.'),
-('>ご相談・資料請求</a>','>Contact us</a>'),
-('平日 9:00 – 18:00','Weekdays 9:00 – 18:00'),
-('<h3 class="h">基本情報</h3>','<h3 class="h">Company</h3>'),
-('<dt>運営会社</dt><dd>サンエスサービス株式会社（外国人雇用30年）</dd>','<dt>Operated by</dt><dd>Sanesu Service Co., Ltd. (30 years of employing international staff)</dd>'),
-('<dt>対応エリア</dt><dd>名古屋市 東区・千種区・昭和区・名東区・瑞穂区とその近郊</dd>','<dt>Area</dt><dd>Nagoya: Higashi, Chikusa, Showa, Meito and Mizuho wards, and nearby</dd>'),
-('<dt>受付時間</dt>','<dt>Hours</dt>'),('<dt>お電話</dt>','<dt>Phone</dt>'),
-('<dt>担当</dt><dd>当社が直接雇用し、研修と同行訪問を経て伺います</dd>','<dt>Staff</dt><dd>Employed directly by us, trained and accompanied before working alone</dd>'),
-('<h3 class="h">よくあるご質問</h3>','<h3 class="h">Questions</h3>'),
-('留守中もお願いできますか。','Can you work while I am out?'),('はい。鍵をお預かりし、お留守のあいだに作業を終えます。退出時には施錠の写真をアプリでお届けします。','Yes. We hold your key and finish while you are away. A photo of the locked door is sent to your app when we leave.'),
-('英語が話せなくても大丈夫ですか。','Which languages can I use?'),('大丈夫です。ご要望は日本語で書いていただくと、英語に翻訳されて担当に届きます。ご報告も日本語で届きます。','English or Japanese. Your housekeeper speaks English, so you can write to her directly in the app. Requests written in Japanese are translated for her.'),
-('掃除の道具や洗剤は、用意が必要ですか。','Do I need to provide cleaning tools or detergent?'),('ご用意は不要です。ブラシ、クロス、基本の洗剤は担当が持参します。掃除機だけ、ご家庭のものをお借りします。','No. Your housekeeper brings brushes, cloths and basic detergents. We only ask to borrow your vacuum cleaner.'),('契約の期間は、どのくらいですか。','How long is the contract?'),('すべてのプランが年間契約です。1年ごとに更新し、お支払いは月額です。','All plans are annual contracts, renewed each year and paid monthly.'),('月額のほかに、費用はかかりますか。','Are there costs beyond the monthly fee?'),('かかりません。日用品の補充などお買い物で生じた品物の代金のみ、実費をご精算します。','No. Only items bought on your behalf, such as restocked supplies, are billed at cost.'),
-('名古屋のプライベートハウスキーピング<br>運営：サンエスサービス株式会社','Private Housekeeping in Nagoya<br>Operated by Sanesu Service Co., Ltd.'),
-('<a href="#services">サービス内容</a>','<a href="#services">What we do</a>'),('<a href="#ancillary">付帯サービス</a>','<a href="#ancillary">Included</a>'),('<a href="#plan">料金</a>','<a href="#plan">Monthly fees</a>'),
-('<a href="#process">ご利用までの流れ</a>','<a href="#process">How to start</a>'),('<a href="request.html">ご相談・資料請求</a>','<a href="request.html">Contact us</a>'),
-('<a href="area/">対応エリア</a>','<a href="area/">Service area (Japanese)</a>'),('<a href="column/">コラム</a>','<a href="column/">Journal (Japanese)</a>'),
-('<a href="#about">基本情報</a>','<a href="#about">Company</a>'),('<a href="privacy.html">プライバシーポリシー</a>','<a href="privacy.html">Privacy policy (Japanese)</a>'),
-('<a href="en.html">English</a>','<a href="./">日本語</a>'),
-('当サービスは、介護・医療行為、お子さまのお預かりを行いません。写真と動画はイメージを含みます。<br>© 2026 HACHI LIFE（ハチライフ）','We do not provide nursing care, medical care or childminding. Photos and videos include illustrative images.<br>© 2026 HACHI LIFE'),
-('<a class="mark" href="./">','<a class="mark" href="en.html">'),
+('"name": "HACHI LIFE（ハチライフ）", "description": "名古屋の家事代行・家政婦サービス。いつも同じフィリピン人スタッフが毎週伺う、定期の家事代行。"','"name": "Hachi Life", "description": "Regular housekeeping in Nagoya. The same English-speaking Filipino housekeeper visits your home every week."'),
+# header
+('<nav><a href="#service">サービス</a><a href="#price">料金</a><a href="#trust">安心</a><a href="#flow">ご利用の流れ</a><a href="#faq">よくあるご質問</a></nav>','<nav><a href="#service">Service</a><a href="#price">Prices</a><a href="#trust">Trust</a><a href="#flow">How to start</a><a href="#faq">FAQ</a></nav>'),
+('<a class="btn s" href="request.html">ご相談・資料請求</a>','<a class="btn s" href="request.html">Contact us</a>'),
+('aria-label="Hachi Life（ハチライフ）"','aria-label="Hachi Life"'),
+# hero
+('<h1 id="tw" aria-label="名古屋で一番、主婦と女性を助ける。"><span>名古屋で一番、</span><br><span>主婦と女性を</span><span>助ける。</span></h1>','<h1 id="tw" aria-label="Best in Nagoya at helping women and families."><span>Best in Nagoya</span><br><span>at helping women </span><span>and families.</span></h1>'),
+("t=sm?'[名古屋で一番]、\\n主婦と女性を\\n助ける。':'[名古屋で一番]、\\n主婦と女性を助ける。'","t=sm?'[Best in Nagoya]\\nat helping women\\nand families.':'[Best in Nagoya]\\nat helping women and families.'"),
+('<p class="hs">名古屋の家事代行<i></i>月54,500円〜</p>','<p class="hs">Housekeeping in Nagoya<i></i>from ¥54,500 a month</p>'),
+('<a class="btn y" href="request.html">ご相談・資料請求（無料）</a><a class="btn w" href="#price">料金を見る</a>','<a class="btn y" href="request.html">Free consultation</a><a class="btn w" href="#price">See prices</a>'),
+('aria-label="下へ"','aria-label="Scroll down"'),
+# stage
+('aria-label="名古屋の対応エリア"','aria-label="Our service area in Nagoya"'),
+('<h2>名古屋の5つの区に、<br>伺います</h2><p>地域をしぼっているので、毎週決まった時間に、同じ担当が伺えます。</p><p class="wd"><span>東区</span><span>千種区</span><span>昭和区</span><span>名東区</span><span>瑞穂区</span></p>','<h2>Serving five wards<br>of Nagoya</h2><p>We keep our area small, so the same housekeeper can come at the same time every week.</p><p class="wd"><span>Higashi</span><span>Chikusa</span><span>Showa</span><span>Meito</span><span>Mizuho</span></p>'),
+('<h2>干して、たたんで、<br>決まった場所へ</h2><p>たたみ方もしまう場所も、一度うかがえば、次からは何も言わなくて大丈夫です。（オプション）</p>','<h2>Hung, folded<br>and put away</h2><p>Tell us once how you fold and where things go. After that, you never need to explain again. (Option)</p>'),
+('<h2>水回りを、<br>毎回きちんと</h2><p>シンクも排水口も、毎週同じ担当が整えます。基本の料金に入っています。</p>','<h2>Kitchen and bath,<br>properly, every visit</h2><p>Sinks and drains are cleaned by the same housekeeper every week. Included in the monthly price.</p>'),
+('<h2>帰ってきたら、<br>家がととのっている</h2><p>掃除機とベッドメイキング。お留守のあいだに終わります。（オプション）</p>','<h2>Come home<br>to a home in order</h2><p>Vacuuming and bed making, done while you are out. (Option)</p>'),
+# service
+('<h2 class="rv">毎月の料金に入る、お掃除</h2>','<h2 class="rv">Cleaning included in the monthly price</h2>'),
+('水回りまで、基本の料金に入っています。排水口の洗浄も、キッチンと浴室のお掃除の中で行います。','Kitchen, bathroom and toilet are all part of the standard price. Drains are cleaned as part of the kitchen and bathroom.'),
+('<span><b>無料</b>担当の固定</span><span><b>無料</b>英語での会話</span><span><b>無料</b>鍵のお預かり</span><span><b>無料</b>アプリでの報告</span><span><b>無料</b>道具・洗剤・交通費</span>','<span><b>Free</b>Same housekeeper</span><span><b>Free</b>English conversation</span><span><b>Free</b>Key holding</span><span><b>Free</b>Reports in the app</span><span><b>Free</b>Tools, detergent, travel</span>'),
+('>リビング<','>Living room<'),('>キッチン<','>Kitchen<'),('>浴室<','>Bathroom<'),('>トイレ<','>Toilet<'),('>洗面台<','>Washbasin<'),('>玄関<','>Entrance<'),('>窓拭き<','>Windows<'),
+# price
+('<h2 class="rv">料金は、月額とオプションだけ</h2>','<h2 class="rv">A monthly price, plus only the options you choose</h2>'),
+('入会金は0円。年間契約・月額払いです。金額はすべて税込です。','No joining fee. One-year contract, paid monthly. All prices include tax.'),
+('<h3>週1回</h3>','<h3>Once a week</h3>'),('<h3>週2回</h3>','<h3>Twice a week</h3>'),('<h3>週3回</h3>','<h3>Three times a week</h3>'),
+('<small>円／月</small>','<small>yen / month</small>'),
+('1回4時間・月に約4回','4 hours a visit · about 4 visits a month'),('1回4時間・月に約9回','4 hours a visit · about 9 visits a month'),('1回4時間・月に約13回','4 hours a visit · about 13 visits a month'),
+('<li>基本のお掃除（水回りまで）</li>','<li>Standard cleaning (kitchen, bath and toilet included)</li>'),
+('<li>担当の固定・英語・鍵・アプリ報告</li>','<li>Same housekeeper, English, key holding, app reports</li>'),
+('<span class="rb">おすすめ</span>','<span class="rb">Popular</span>'),
+('<li class="pl">買い物補助が無料</li>','<li class="pl">Shopping assistance free</li>'),
+('<li class="pl">金曜仕上げ（週末の前にととのえる）</li>','<li class="pl">Friday finish (home ready for the weekend)</li>'),
+('<li class="pl">名古屋オルクスの観戦ご招待</li>','<li class="pl">Invitation to Nagoya Orques ice hockey games</li>'),
+('<h3>オプション（必要なものだけ足す）</h3>','<h3>Options (add only what you need)</h3>'),
+('どの回数でも同じ金額です。「今日だけお願いしたい」時は、アプリから1回ごとにも注文できます。','The same price whichever plan you choose. For a one-off request, you can also order per visit in the app.'),
+('<span>寝室<small>掃除機、ベッドメイキング</small></span><b>月1,000円</b>','<span>Bedroom<small>Vacuuming, bed making</small></span><b>¥1,000 / month</b>'),
+('<span>子ども部屋の片付け<small>おもちゃや本を元の場所へ</small></span><b>月1,000円</b>','<span>Tidying the children\'s room<small>Toys and books back in place</small></span><b>¥1,000 / month</b>'),
+('<span>そのほかのお部屋<small>書斎、客間など・1部屋ごと</small></span><b>月1,000円</b>','<span>Other rooms<small>Study, guest room, etc. · per room</small></span><b>¥1,000 / month</b>'),
+('<span>ペットのケージの掃除<small>ケージと、まわりの床</small></span><b>月2,000円</b>','<span>Pet cage cleaning<small>The cage and the floor around it</small></span><b>¥2,000 / month</b>'),
+('<span>洗濯と収納<small>干す、たたむ、しまう</small></span><b>月3,000円</b>','<span>Laundry<small>Hang, fold, put away</small></span><b>¥3,000 / month</b>'),
+('<span>ご家庭のゴミ出し<small>帰る時にゴミを出す</small></span><b>月1,000円</b>','<span>Taking out the rubbish<small>On the way out</small></span><b>¥1,000 / month</b>'),
+('<span>買い物補助<small>お買い物に同行して荷物を持つ</small></span><b>1回500円</b>','<span>Shopping assistance<small>We come along and carry your bags</small></span><b>¥500 / visit</b>'),
+('<span>年末の大掃除<small>4時間の追加訪問</small></span><b>1回20,000円</b>','<span>Year-end deep clean<small>One extra 4-hour visit</small></span><b>¥20,000 / visit</b>'),
+('※ オプションは1回4時間の中で行います。足した分だけ、基本のお掃除の時間が短くなります。<br>※ お料理、アイロンがけ、お子さまのお預かりや送り迎え、介護・医療行為はお受けしていません。','* Options are done within the 4-hour visit, so each option shortens the time for standard cleaning.<br>* We do not offer cooking, ironing, childcare, school runs, nursing care or medical care.'),
+('<h3>「今日だけお願い」も、<br>スマホから</h3>','<h3>"Just for today" requests,<br>from your phone</h3>'),
+('毎月のオプションに入れていない場所も、その日だけ頼めます。前の日までにアプリでチェックを入れると、金額がその場で出ます。','You can add something for a single visit, even if it is not in your monthly options. Tick it in the app by the day before and the price is shown right away.'),
+('<li><span>寝室</span><b>1回400円</b></li>','<li><span>Bedroom</span><b>¥400</b></li>'),
+('<li><span>子ども部屋の片付け</span><b>1回400円</b></li>','<li><span>Children\'s room</span><b>¥400</b></li>'),
+('<li><span>そのほかのお部屋</span><b>1回400円</b></li>','<li><span>Other rooms</span><b>¥400</b></li>'),
+('<li><span>ペットのケージ</span><b>1回700円</b></li>','<li><span>Pet cage</span><b>¥700</b></li>'),
+('<li><span>洗濯と収納</span><b>1回1,000円</b></li>','<li><span>Laundry</span><b>¥1,000</b></li>'),
+('<li><span>ご家庭のゴミ出し</span><b>1回400円</b></li>','<li><span>Taking out the rubbish</span><b>¥400</b></li>'),
+('<li><span>買い物補助</span><b>1回500円</b></li>','<li><span>Shopping assistance</span><b>¥500</b></li>'),
+('<li><span>いつもと違う場所</span><b>無料</b></li>','<li><span>A different area than usual</span><b>Free</b></li>'),
+('※ 1回4時間の中で行います。画面はイメージです。','* Per visit, within the 4-hour visit. The screen is a sample image, shown in Japanese.'),
+('alt="その日だけのオプションを選ぶ画面"','alt="Screen for choosing one-off options"'),
+# english
+('<h2 class="rv">お子さまが、<br>家で英語にふれる</h2>','<h2 class="rv">English at home,<br>every week</h2>'),
+('スタッフとの会話は英語です。毎週同じ人が来るので、あいさつやちょっとした会話が、少しずつ増えていきます。英語のレッスンではありません。ふだんの暮らしの中の英語です。','Our housekeepers speak English. You can explain what you need in English, with no Japanese required. For children, greetings and small talk with the same person every week add up naturally. It is not a lesson, just everyday English.'),
+('英語が苦手でも大丈夫です。ご要望は日本語で書くと、英語に翻訳されて担当に届きます。','Requests and reports are handled in the app, in English or Japanese.'),
+('<small>おはよう！</small>',''),('<small>おはよう、マリアさん！</small>',''),('<small>今日は学校で何をしたの？</small>',''),('<small>サッカーしたよ！</small>',''),
+# trust
+('<h2 class="rv">ご家庭をお預かりする、4つの約束</h2>','<h2 class="rv">Four promises for your home</h2>'),
+('<h3>いつも同じ人が伺います</h3><p>毎週同じ曜日・同じ時間に、同じ担当が伺います。ご家庭のやり方を覚えて、続けていきます。</p>','<h3>Always the same person</h3><p>The same housekeeper comes on the same day at the same time every week, and learns how your household likes things done.</p>'),
+('<h3>鍵は番号で管理します</h3><p>お預かりした鍵には、お名前もご住所も書きません。お留守でも、退出の時に施錠の写真が届きます。</p>','<h3>Keys managed by number</h3><p>A key we hold carries no name and no address. Even when you are out, you receive a photo of the locked door when we leave.</p>'),
+('<h3>やる場所を、契約で決めます</h3><p>どこをお掃除するかを先に決めて、毎回そのとおりに行います。終わったら、アプリに写真つきの報告が届きます。</p>','<h3>What we clean is set in the contract</h3><p>We agree in advance which areas we clean, and do exactly that every visit. Afterwards you receive a report with photos in the app.</p>'),
+('<h3>お一人おひとりの声を、すぐに</h3><p>始まったばかりのサービスです。「ここをこうしてほしい」というご要望を、いつでもお聞かせください。すぐに直します。</p>','<h3>Your voice, acted on quickly</h3><p>We are a new service. Tell us any time what you would like done differently, and we will change it right away.</p>'),
+('alt="鍵のお預かりの画面"','alt="Key holding screen"'),
+('<figcaption><b>鍵のお預かり</b><span>鍵は番号だけで管理します。持つのは担当1名。毎月、責任者が現物を確認します。</span></figcaption>','<figcaption><b>Key holding</b><span>Keys are tracked by number only and held by one housekeeper. A manager checks the actual key every month.</span></figcaption>'),
+('alt="お掃除完了と戸締まりの報告の画面"','alt="Cleaning and lock-up report screen"'),
+('<figcaption><b>お掃除完了と、戸締まりの報告</b><span>終わるたびに、お掃除した場所と写真、窓と玄関のかぎの確認が届きます。</span></figcaption>','<figcaption><b>Cleaning and lock-up report</b><span>After every visit you receive the areas cleaned, photos, and confirmation that windows and the front door are locked.</span></figcaption>'),
+('>※ 画面はイメージです。</p>','>* Screens are sample images, shown in Japanese.</p>'),
+('<b>スタッフの身だしなみ</b><span>白のポロシャツ</span><span>黄色のエプロン</span><span>黒のズボン</span><span>手袋・マスク</span><span>髪は上で結ぶ</span><span>専用のトートバッグ</span>','<b>How our staff dress</b><span>White polo shirt</span><span>Yellow apron</span><span>Black trousers</span><span>Gloves and mask</span><span>Hair tied up</span><span>Company tote bag</span>'),
+# flow
+('<h2 class="rv">ご利用までの流れ</h2>','<h2 class="rv">How to start</h2>'),
+('<b>ご相談・資料請求</b><span>フォームかお電話で、お気軽にどうぞ。</span>','<b>Contact us</b><span>Use the form or call us. No obligation.</span>'),
+('<b>ご自宅で面談</b><span>お掃除の場所とご希望を、一緒に決めます。</span>','<b>Meeting at your home</b><span>We decide together which areas to clean and what you would like.</span>'),
+('<b>ご契約</b><span>回数とオプションを選ぶと、月額がその場で分かります。</span>','<b>Contract</b><span>Choose the number of visits and options, and see your monthly price on the spot.</span>'),
+('<b>訪問スタート</b><span>初回は担当と責任者が一緒に伺います。</span>','<b>Visits begin</b><span>On the first visit, your housekeeper comes with a manager.</span>'),
+# faq
+('<h2 class="rv">よくあるご質問</h2>','<h2 class="rv">Frequently asked questions</h2>'),
+('<summary>留守中もお願いできますか。</summary><p>はい。鍵をお預かりし、お留守のあいだに作業を終えます。退出時には施錠の写真をアプリでお届けします。</p>','<summary>Can you clean while I am out?</summary><p>Yes. We hold a key and finish the work while you are away. When we leave, we send a photo of the locked door through the app.</p>'),
+('<summary>英語が話せなくても大丈夫ですか。</summary><p>大丈夫です。ご要望は日本語で書いていただくと、英語に翻訳されて担当に届きます。ご報告も日本語で届きます。</p>','<summary>Do I need to speak Japanese?</summary><p>No. Our housekeepers speak English, and requests and reports in the app can be in English.</p>'),
+('<summary>掃除の道具や洗剤は、用意が必要ですか。</summary><p>ご用意は不要です。ブラシ、クロス、基本の洗剤は担当が持参します。掃除機だけ、ご家庭のものをお借りします。</p>','<summary>Do I need to provide tools or detergent?</summary><p>No. Your housekeeper brings brushes, cloths and standard detergent. We only borrow your vacuum cleaner.</p>'),
+('<summary>契約の期間と、やめる時の決まりは。</summary><p>年間契約で、1年ごとに更新します。お支払いは月額です。やめる場合は、1か月前までにご連絡ください。月の途中でやめる場合も、その月の料金は1か月分をいただきます。</p>','<summary>How long is the contract, and how do I cancel?</summary><p>The contract runs for one year and renews each year. You pay monthly. To cancel, please tell us at least one month ahead. If you stop partway through a month, that month is charged in full.</p>'),
+('<summary>月額のほかに、費用はかかりますか。</summary><p>基本のお掃除だけなら、月額のほかにはかかりません。寝室や洗濯などを足す場合だけ、オプションの料金がかかります。</p>','<summary>Are there costs beyond the monthly price?</summary><p>Not for standard cleaning. You pay extra only if you add options such as bedrooms or laundry.</p>'),
+('<summary>どの地域に来てもらえますか。</summary><p>名古屋市の東区・千種区・昭和区・名東区・瑞穂区と、その近くに伺います。</p>','<summary>Which areas do you cover?</summary><p>Higashi, Chikusa, Showa, Meito and Mizuho wards of Nagoya, and nearby.</p>'),
+# heart
+('<h2 class="rv">私たちの想い</h2>','<h2 class="rv">What we care about</h2>'),
+('<p class="big rv">主婦と女性、そして<br><em>子どもの未来</em>を助ける。</p>','<p class="big rv">We help homemakers and women,<br>and <em>the future of children</em>.</p>'),
+('<p class="sub rv">名古屋一、主婦と女性を助け、<br>子どもの未来を支える会社になります。</p>','<p class="sub rv">We aim to be the company in Nagoya that does the most for women, and for the future of their children.</p>'),
+('<b>Help</b><small>助ける</small>','<b>Help</b><small>We help</small>'),('<b>Assurance</b><small>安心を守る</small>','<b>Assurance</b><small>Peace of mind</small>'),('<b>Care</b><small>思いやる</small>','<b>Care</b><small>Thoughtful</small>'),('<b>Heart</b><small>心をこめる</small>','<b>Heart</b><small>With heart</small>'),('<b>Inspire</b><small>未来を広げる</small>','<b>Inspire</b><small>A wider future</small>'),
+# last
+('<h2>まずは、お話を聞かせてください</h2>','<h2>Tell us about your home</h2>'),
+('ご相談と資料請求は無料です。ご自宅の様子とご希望をうかがって、ぴったりの回数とオプションをご提案します。','Consultations are free. We will listen to how your home runs and what you need, then suggest the right number of visits and options.'),
+('<a class="btn y" href="request.html">ご相談・資料請求（無料）</a>','<a class="btn y" href="request.html">Free consultation</a>'),
+('<small>平日 9:00〜18:00</small>','<small>Weekdays 9:00–18:00</small>'),
+# footer
+('<div>Hachi Life（ハチライフ）<br>運営：サンエスサービス株式会社（外国人雇用30年）</div>','<div>Hachi Life<br>Operated by Sanesu Service Co., Ltd. (30 years employing foreign workers in Japan)</div>'),
+('<a href="area/">対応エリア</a><a href="column/">コラム</a><a href="privacy.html">プライバシーポリシー</a><a href="en.html">English</a>','<a href="guide/hire-housekeeper-nagoya.html">Guide for expats</a><a href="privacy.html">Privacy policy (Japanese)</a><a href="./">日本語</a>'),
+('当サービスは、介護・医療行為、お子さまのお預かりを行いません。写真と動画はイメージを含みます。© 2026 Hachi Life','We do not provide nursing care, medical care or childcare. Photos and videos include sample images. © 2026 Hachi Life'),
 ]
+miss=[]
 for a,b in T:
-    if a not in s: print('MISSING:',a[:50])
+    if a not in s: miss.append(a[:70])
     s=s.replace(a,b)
-import json as _j
-_d='Housekeeping service in Nagoya with one dedicated English-speaking Filipino housekeeper. Same person, same day, every week: laundry, kitchen and bath, bedrooms, rubbish and restocking. 4 hours a visit, from ¥54,500 per month, no joining fee. Starting February 2027.'
-_m=re.search(r'<meta name="description" content="[^"]*">',s); s=s[:_m.start()]+'<meta name="description" content="'+_d+'">'+s[_m.end():]
-s=re.sub(r'<script type="application/ld\+json">.*?</script>\n?','',s,flags=re.S)
-_f=re.findall(r'<details class="q"><summary>(.*?)</summary><p>(.*?)</p></details>',s)
-_ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in _f]}
-s=s.replace('<meta name="twitter:card" content="summary_large_image">','<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">'+_j.dumps(_ld,ensure_ascii=False)+'</script>',1)
-body=s[s.index('<body'):]
-left=sorted(set(re.findall(r'[぀-ヿ一-鿿][^<>"]*',body)))
-print('LEFT:',[x for x in left if x!='日本語</a></li><li><a href="https://www.instagram.com/hachilife_nagoya/' and x!='日本語'])
-# English text tuning
-s=s.replace('.sl h2.jp{font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);letter-spacing:.14em;','.sl h2.jp{font-family:var(--en);font-size:clamp(24px,2.7vw,34px);letter-spacing:.06em;')
-s=s.replace('</style>','body{letter-spacing:.02em;line-height:1.9}h3.h{font-family:var(--en);letter-spacing:.04em;line-height:1.4;font-size:clamp(26px,3.6vw,38px)}.sl .ct,.sv h4,.ac h4,.sf b,.pg .fq{letter-spacing:.04em}.sl .bd{line-height:1.85;font-size:14px}.hero p{letter-spacing:.24em}\n</style>',1)
+# description
+s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Hachi Life is a regular housekeeping service in Nagoya. The same English-speaking Filipino housekeeper visits every week. Living room, kitchen, bathroom, toilet, washbasin, entrance and windows are included. 1–3 visits a week, 4 hours each, from ¥54,500 a month (tax included, no joining fee). Higashi, Chikusa, Showa, Meito and Mizuho wards.">',s)
+# FAQ structured data from the translated page
+qa=re.findall(r'<details class="rv"><summary>(.*?)</summary><p>(.*?)</p></details>',s)
+faq={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',a)}} for q,a in qa]}
+s=re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(faq,ensure_ascii=False)+'</script>',s,flags=re.S)
+# english type tweaks
+s=s.replace('</style>','html[lang=en] body{letter-spacing:0}html[lang=en] h1{letter-spacing:.02em;line-height:1.35;min-height:2.8em}html[lang=en] h2,html[lang=en] h3{letter-spacing:.01em}html[lang=en] .hs{letter-spacing:.06em}html[lang=en] .pc .nt{font-size:12.5px}html[lang=en] .og b,html[lang=en] .spot li b{white-space:nowrap}html[lang=en] .mvv .v small{white-space:normal;line-height:1.35}html[lang=en] .mvv .big{letter-spacing:.02em}html[lang=en] .mvv .sub{letter-spacing:.01em}\n@media(max-width:700px){html[lang=en] h1{font-size:8.2vw;min-height:4.2em}}\n</style>',1)
 open(dst,'w',encoding='utf-8').write(s)
+left=sorted(set(re.findall(r'[぀-ヿ一-鿿][^<>"\n]{0,40}',re.sub(r'<script type="application/ld.*?</script>','',s,flags=re.S))))
+print('missing:',miss); print('japanese left:',left[:60])
