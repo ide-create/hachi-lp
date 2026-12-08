@@ -55,10 +55,21 @@ header.ov .lg img{display:none}header.ov .wm{display:block}
 .hero{margin-top:-67px}
 /* opening : logo, then the film */
 #intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity 1.5s ease,visibility 1.5s}
-#intro img{width:min(46vw,250px);height:auto;opacity:0;transform:translateY(14px) scale(.96);transition:opacity 1s ease,transform 1.2s ease}
-#intro.in img{opacity:1;transform:none}
 #intro.out{opacity:0;visibility:hidden;pointer-events:none}
-#intro.out img{transform:scale(1.08);transition:transform 1.6s ease}
+#intro .lgx{--w:min(56vw,270px);width:var(--w);position:relative;transition:transform 1.6s ease}
+#intro.out .lgx{transform:scale(1.08)}
+#intro .bee{position:relative;width:var(--w);height:calc(var(--w)*.8654);background:url(logo.png) 0 0/var(--w) auto no-repeat transparent}
+#intro .bee.tl{background:none}
+#intro .bee i{position:absolute;background:url(logo.png) no-repeat;opacity:0;transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .7s ease;will-change:transform,opacity}
+#intro .bee.go i{transform:none!important;opacity:1}
+#intro .nmw{position:relative;width:var(--w);height:calc(var(--w)*.2519)}
+#intro .nm{position:absolute;inset:0;background:url(logo.png) 0 100%/var(--w) auto no-repeat;opacity:0;transform:translateY(12px) scale(.94);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+#intro .nm.in{opacity:1;transform:none}
+#intro .h5{position:absolute;left:50%;top:50%;width:min(94vw,600px);transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(5,1fr);font-family:var(--en);font-weight:600;font-size:clamp(14px,4vw,25px);letter-spacing:.04em;color:var(--ink);text-align:center;white-space:nowrap}
+#intro .h5 span{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+#intro .h5 span b{font-weight:600;font-size:1.7em;color:var(--gold);margin-right:.02em}
+#intro .h5 span.in{opacity:1;transform:none}
+#intro .h5.mg span{opacity:0;transform:translateX(var(--dx)) scale(.5);transition:opacity .6s ease .1s,transform .75s cubic-bezier(.6,0,.3,1)}
 /* hero : sky + one line */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:left;color:#fff;overflow:hidden;background:#1b1612}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -261,7 +272,7 @@ footer a:hover{color:var(--ink)}
 <main id="top">
 
 
-<div id="intro"><img src="logo.png" alt="Hachi Life（ハチライフ）"></div>
+<div id="intro" role="img" aria-label="Hachi Life（ハチライフ）"><div class="lgx"><div class="bee" id="ibee"></div><div class="nmw"><div class="h5" id="ih5"><span style="--dx:200%"><b>H</b>elp</span><span style="--dx:100%"><b>A</b>ssurance</span><span style="--dx:0%"><b>C</b>are</span><span style="--dx:-100%"><b>H</b>eart</span><span style="--dx:-200%"><b>I</b>nspire</span></div><div class="nm" id="inm"></div></div></div></div>
 <div class="hero" id="hero">
   <video src="film/s-dawn.mp4?v=2" poster="film/s-dawn.jpg" autoplay muted loop playsinline preload="auto" id="hv"></video>
   <div class="wrap">
@@ -473,7 +484,18 @@ const intro=document.getElementById('intro'),hv=document.getElementById('hv');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();hero.classList.add('done');return;}
 const html=n=>{let o='',c=0,em=false;for(const ch of t){if(ch==='['){o+='<em>';em=true;continue;}if(ch===']'){o+='</em>';em=false;continue;}if(c>=n)break;o+=ch==='\n'?'<br>':ch;c++;}if(em)o+='</em>';return o;};
 const p=[...t.replace(/[\[\]]/g,'')],wait=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{h.innerHTML='';requestAnimationFrame(()=>intro.classList.add('in'));await wait(2300);
+(async()=>{h.innerHTML='';
+// opening: the logo comes together from scattered pieces, then H-A-C-H-I becomes the name
+const bee=document.getElementById('ibee'),h5=document.getElementById('ih5'),nm=document.getElementById('inm');
+const W=bee.offsetWidth,BH=bee.offsetHeight,C=6,R=5,tw=Math.ceil(W/C),th=Math.ceil(BH/R);
+bee.classList.add('tl');
+for(let r=0;r<R;r++)for(let c=0;c<C;c++){const t=document.createElement('i'),x=c*tw,y=r*th;
+  t.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(tw+1)+'px;height:'+(th+1)+'px;background-size:'+W+'px auto;background-position:'+(-x)+'px '+(-y)+'px;transform:translate('+((Math.random()*2-1)*W*1.1).toFixed(0)+'px,'+((Math.random()*2-1)*W*1.1).toFixed(0)+'px) rotate('+((Math.random()*2-1)*140).toFixed(0)+'deg) scale(.35);transition-delay:'+(Math.random()*.75).toFixed(2)+'s';
+  bee.appendChild(t);}
+await wait(120);bee.classList.add('go');await wait(1500);
+const ws=[...h5.children];for(const w of ws){w.classList.add('in');await wait(300);}
+await wait(500);bee.classList.remove('tl');bee.innerHTML='';
+await wait(600);h5.classList.add('mg');await wait(350);nm.classList.add('in');await wait(1500);
 try{hv.currentTime=0;hv.play().catch(()=>{});}catch(e){}
 intro.classList.add('out');await wait(1500);
 for(let i=1;i<=p.length;i++){h.innerHTML=html(i)+'<span class="cur"></span>';const ch=p[i-1];await wait(ch==='、'||ch==='。'||ch==='\n'?360:110);}
