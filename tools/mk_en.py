@@ -11,6 +11,7 @@ T=[
 ('<meta property="og:description" content="名古屋で一番、主婦と女性を助ける。いつも同じフィリピン人スタッフによる定期の家事代行。週1〜3回・1回4時間・入会金0円。">','<meta property="og:description" content="The same English-speaking Filipino housekeeper, every week. 1–3 visits a week, 4 hours each, no joining fee.">'),
 ('<meta property="og:site_name" content="Hachi Life（ハチライフ）">','<meta property="og:site_name" content="Hachi Life">'),
 ('"name": "HACHI LIFE（ハチライフ）", "description": "名古屋の家事代行・家政婦サービス。いつも同じフィリピン人スタッフが毎週伺う、定期の家事代行。"','"name": "Hachi Life", "description": "Regular housekeeping in Nagoya. The same English-speaking Filipino housekeeper visits your home every week."'),
+('"name": "週1回", "price"','"name": "Once a week", "price"'),('"name": "週2回", "price"','"name": "Twice a week", "price"'),('"name": "週3回", "price"','"name": "Three times a week", "price"'),
 # header
 ('<nav><a href="#service">サービス</a><a href="#price">料金</a><a href="#trust">安心</a><a href="#flow">ご利用の流れ</a><a href="#faq">よくあるご質問</a></nav>','<nav><a href="#service">Service</a><a href="#price">Prices</a><a href="#trust">Trust</a><a href="#flow">How to start</a><a href="#faq">FAQ</a></nav>'),
 ('<a class="btn s" href="request.html">ご相談・資料請求</a>','<a class="btn s" href="request.html">Contact us</a>'),
