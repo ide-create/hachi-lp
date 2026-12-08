@@ -90,7 +90,9 @@ header.ov .lg img{display:none}header.ov .wm{display:block}
 #intro{background:#FAF3EA}
 #intro .lgx.v{--w:min(100vw,50vh,460px);margin-top:-8vh}
 #intro .lgx.v video{display:block;width:var(--w);height:auto;aspect-ratio:896/1008;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
-#intro .lgx.v .h5{top:calc(100% + 4px)}
+#intro .lgx.v .h5{top:73%}
+#intro .lgx.v .cv{position:absolute;left:-2px;right:-2px;top:69.6%;bottom:-2px;background:linear-gradient(180deg,rgba(250,243,234,0),#FAF3EA 9%);transition:opacity 1.1s ease}
+#intro .lgx.v .cv.off{opacity:0}
 /* hero : sky + one line */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:left;color:#fff;overflow:hidden;background:#1b1612}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -293,7 +295,7 @@ footer a:hover{color:var(--ink)}
 <main id="top">
 
 
-<div id="intro" role="img" aria-label="Hachi Life（ハチライフ）"><div class="lgx v"><video id="iv" src="film/logo-in.mp4" poster="film/logo-in.jpg" muted playsinline preload="auto"></video><div class="h5" id="ih5"><span><b>H</b>elp</span><span><b>A</b>ssurance</span><span><b>C</b>are</span><span><b>H</b>eart</span><span><b>I</b>nspire</span></div></div></div>
+<div id="intro" role="img" aria-label="Hachi Life（ハチライフ）"><div class="lgx v"><video id="iv" src="film/logo-in.mp4" poster="film/logo-in.jpg" muted playsinline preload="auto"></video><div class="cv" id="icv"></div><div class="h5" id="ih5"><span><b>H</b>elp</span><span><b>A</b>ssurance</span><span><b>C</b>are</span><span><b>H</b>eart</span><span><b>I</b>nspire</span></div></div></div>
 <div class="hero" id="hero">
   <video src="film/s-dawn.mp4?v=3" poster="film/s-dawn.jpg?v=3" autoplay muted loop playsinline preload="auto" id="hv"></video>
   <div class="wrap">
@@ -512,7 +514,7 @@ await new Promise(r=>{if(iv.readyState>=3)return r();iv.addEventListener('canpla
 let started=true;try{await iv.play();}catch(e){started=false;}
 await wait(started?3300:400);
 const ws=[...h5.children];for(const w of ws){w.classList.add('in');await wait(600);}
-await wait(started?2000:1200);
+await wait(1500);h5.classList.add('mg');await wait(650);document.getElementById('icv').classList.add('off');await wait(2300);
 try{hv.currentTime=0;hv.play().catch(()=>{});}catch(e){}
 intro.classList.add('out');await wait(1500);
 for(let i=1;i<=p.length;i++){h.innerHTML=html(i)+'<span class="cur"></span>';const ch=p[i-1];await wait(ch==='、'||ch==='。'||ch==='\n'?360:110);}
