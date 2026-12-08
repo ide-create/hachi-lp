@@ -64,6 +64,22 @@ h1 .cur{display:inline-block;width:2px;height:1em;background:var(--yel);margin-l
 @media(max-width:820px){.hero{align-items:flex-end}.hero video{object-position:80% 50%}.hero:after{background:linear-gradient(180deg,rgba(20,15,10,0) 0%,rgba(20,15,10,.1) 38%,rgba(20,15,10,.82) 74%)}.hero .wrap{padding-bottom:56px}.hero .dn{display:none}}
 @media(max-width:700px){h1{font-size:8.6vw;min-height:4.8em}.hs i{margin:0 10px}}
 @media(prefers-reduced-motion:reduce){h1 .cur{animation:none}}
+/* app screens */
+.phn{width:min(270px,72vw);margin:0 auto;border:9px solid #2B2118;border-radius:38px;overflow:hidden;background:#FBFAF7;box-shadow:0 26px 50px rgba(43,33,24,.2)}
+.phn img{width:100%;height:auto;display:block}
+.spot{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;margin-top:64px;text-align:left}
+.spot h3{font-family:var(--hd);font-weight:700;font-size:clamp(21px,2.8vw,30px);line-height:1.6;letter-spacing:.05em;margin:8px 0 12px}
+.spot p{color:var(--ink2);max-width:30em}
+.spot ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:520px}
+.spot li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 2px;font-weight:700;font-size:14.5px}
+.spot li b{color:#8a6410;white-space:nowrap}
+.spot .fn,.scr .fn{font-size:12.5px;color:var(--sub);margin-top:14px}
+.scr{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px;margin:64px auto 0;max-width:820px}
+.scr figure{text-align:center}
+.scr figcaption{margin-top:22px}
+.scr figcaption b{display:block;font-family:var(--hd);font-weight:700;font-size:19px;letter-spacing:.05em}
+.scr figcaption span{display:block;font-size:14px;color:var(--ink2);line-height:1.8;max-width:22em;margin:4px auto 0}
+@media(max-width:820px){.spot{grid-template-columns:1fr;gap:34px;margin-top:48px}.spot ul{grid-template-columns:1fr}.scr{grid-template-columns:1fr;margin-top:48px}}
 /* our heart */
 .mvv{background:#fff;border-top:1px solid var(--line)}
 .mvv .big{font-family:var(--hd);font-weight:600;font-size:clamp(22px,3.6vw,40px);line-height:1.7;letter-spacing:.08em;margin-top:26px}
@@ -120,13 +136,13 @@ h2{font-family:var(--hd);font-weight:700;font-size:clamp(24px,3.3vw,36px);line-h
 .sd p{color:#f1e9d8;text-shadow:0 1px 10px rgba(0,0,0,.45);max-width:30em}
 .sd .wd{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .sd .wd span{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:3px 16px;font-weight:700;font-size:14px;background:rgba(0,0,0,.2)}
-.sd .map{position:absolute;z-index:2;right:max(40px,calc((100vw - 1080px)/2 + 40px));top:50%;transform:translateY(-50%);width:min(380px,34vw);pointer-events:none}
+.sd .map{position:absolute;z-index:2;right:max(40px,calc((100vw - 1080px)/2 + 40px));top:50%;transform:translateY(-50%);width:min(580px,46vw);pointer-events:none}
 .sd .map svg{width:100%;height:auto;overflow:visible}
 .sd .map text{font-family:var(--en);font-size:14px;letter-spacing:.2em;fill:#fff}
 .stg .cnt{position:absolute;z-index:3;left:max(22px,calc((100vw - 1080px)/2 + 22px));bottom:calc(44px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:18px;font-family:var(--en);font-size:16px;letter-spacing:.12em}
 .stg .cbar{width:220px;max-width:40vw;height:1px;background:rgba(255,255,255,.3);position:relative}
 .stg .cbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--yel);width:25%;transition:width .8s ease}
-@media(max-width:820px){.sd video{object-position:var(--ox,50%) 50%}.sd .map{right:auto;left:50%;top:44%;transform:translate(-50%,-50%);width:min(300px,70vw)}.sd .tx{bottom:96px}}
+@media(max-width:820px){.sd video{object-position:var(--ox,50%) 50%}.sd .map{right:auto;left:50%;top:40%;transform:translate(-50%,-50%);width:min(430px,96vw)}.sd .tx{bottom:96px}}
 @media(prefers-reduced-motion:reduce){.sd,.sd video,.sd .tx>*{transition:none}}
 /* price */
 .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
@@ -302,6 +318,25 @@ footer a:hover{color:var(--ink)}
     </div>
     <p class="fn">※ オプションは1回4時間の中で行います。足した分だけ、基本のお掃除の時間が短くなります。<br>※ お料理、アイロンがけ、お子さまのお預かりや送り迎え、介護・医療行為はお受けしていません。</p>
   </div>
+  <div class="spot rv">
+    <div>
+      <div class="ey">ONE DAY ONLY</div>
+      <h3>「今日だけお願い」も、<br>スマホから</h3>
+      <p>毎月のオプションに入れていない場所も、その日だけ頼めます。前の日までにアプリでチェックを入れると、金額がその場で出ます。</p>
+      <ul>
+        <li><span>寝室</span><b>1回400円</b></li>
+        <li><span>子ども部屋の片付け</span><b>1回400円</b></li>
+        <li><span>そのほかのお部屋</span><b>1回400円</b></li>
+        <li><span>ペットのケージ</span><b>1回700円</b></li>
+        <li><span>洗濯と収納</span><b>1回1,000円</b></li>
+        <li><span>ご家庭のゴミ出し</span><b>1回400円</b></li>
+        <li><span>買い物補助</span><b>1回500円</b></li>
+        <li><span>いつもと違う場所</span><b>無料</b></li>
+      </ul>
+      <p class="fn">※ 1回4時間の中で行います。画面はイメージです。</p>
+    </div>
+    <div class="phn"><img src="app-spot.jpg" alt="その日だけのオプションを選ぶ画面" loading="lazy" width="780" height="1688"></div>
+  </div>
 </div></section>
 
 <section class="eng"><div class="wrap eg">
@@ -328,6 +363,11 @@ footer a:hover{color:var(--ink)}
     <div class="tc rv"><i>CLEAR</i><h3>やる場所を、契約で決めます</h3><p>どこをお掃除するかを先に決めて、毎回そのとおりに行います。終わったら、アプリに写真つきの報告が届きます。</p></div>
     <div class="tc rv"><i>YOUR VOICE</i><h3>お一人おひとりの声を、すぐに</h3><p>始まったばかりのサービスです。「ここをこうしてほしい」というご要望を、いつでもお聞かせください。すぐに直します。</p></div>
   </div>
+  <div class="scr">
+    <figure class="rv"><div class="phn"><img src="app-key.jpg" alt="鍵のお預かりの画面" loading="lazy" width="780" height="1330"></div><figcaption><b>鍵のお預かり</b><span>鍵は番号だけで管理します。持つのは担当1名。毎月、責任者が現物を確認します。</span></figcaption></figure>
+    <figure class="rv"><div class="phn"><img src="app-report.jpg" alt="お掃除完了と戸締まりの報告の画面" loading="lazy" width="780" height="1440"></div><figcaption><b>お掃除完了と、戸締まりの報告</b><span>終わるたびに、お掃除した場所と写真、窓と玄関のかぎの確認が届きます。</span></figcaption></figure>
+  </div>
+  <p class="fn rv" style="font-size:12.5px;color:var(--sub);margin-top:18px">※ 画面はイメージです。</p>
   <div class="dress rv" style="text-align:left"><b>スタッフの身だしなみ</b><span>白のポロシャツ</span><span>黄色のエプロン</span><span>黒のズボン</span><span>手袋・マスク</span><span>髪は上で結ぶ</span><span>専用のトートバッグ</span></div>
 </div></section>
 
