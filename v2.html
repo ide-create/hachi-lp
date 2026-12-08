@@ -43,10 +43,21 @@ header.ov .lg img{display:none}header.ov .wm{display:block}
 #intro.out{opacity:0;visibility:hidden;pointer-events:none}
 #intro .lgx{--w:min(56vw,270px);width:var(--w);position:relative;transition:transform 1.6s ease}
 #intro.out .lgx{transform:scale(1.08)}
-#intro .bee{position:relative;width:var(--w);height:calc(var(--w)*.8654);background:url(logo.png) 0 0/var(--w) auto no-repeat transparent}
-#intro .bee.tl{background:none}
-#intro .bee i{position:absolute;background:url(logo.png) no-repeat;opacity:0;transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .7s ease;will-change:transform,opacity}
-#intro .bee.go i{transform:none!important;opacity:1}
+#intro .bee{position:relative;width:var(--w);height:calc(var(--w)*.8654)}
+#intro .bee:before{content:"";position:absolute;inset:0;background:url(logo.png) 0 0/var(--w) auto no-repeat;opacity:0}
+#intro .bee.done:before{opacity:1}
+#intro .bee.done img{opacity:0!important;animation:none!important}
+#intro .bee img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;opacity:0;will-change:transform,opacity}
+#intro .bee .l1{transform-origin:46% 90%}
+#intro .bee.s1 .l1{animation:ibr .75s cubic-bezier(.3,1.3,.5,1) forwards}
+#intro .bee.s2 .l2{animation:ifly 1.75s cubic-bezier(.3,.1,.3,1) forwards}
+#intro .bee.s3 .l1{opacity:1;animation:iwig .5s ease}
+#intro .bee.s3 .l2{opacity:1;animation:none}
+#intro .bee.s3 .l3{animation:ispk .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ibr{0%{opacity:0;transform:translateY(-34px) rotate(-16deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ifly{0%{opacity:0;transform:translate(70vw,-46vh) rotate(20deg) scale(.8)}12%{opacity:1}38%{transform:translate(34%,-44%) rotate(-10deg) scale(.95)}60%{transform:translate(12%,8%) rotate(7deg)}78%{transform:translate(-4%,-5%) rotate(-3deg)}90%{transform:translate(1.5%,1.5%) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes iwig{30%{transform:rotate(-5deg)}65%{transform:rotate(3deg)}100%{transform:none}}
+@keyframes ispk{0%{opacity:0;transform:scale(.3) rotate(-30deg)}100%{opacity:1;transform:none}}
 #intro .nmw{position:relative;width:var(--w);height:calc(var(--w)*.2519)}
 #intro .nm{position:absolute;inset:0;background:url(logo.png) 0 100%/var(--w) auto no-repeat;opacity:0;transform:translateY(12px) scale(.94);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 #intro .nm.in{opacity:1;transform:none}
@@ -249,7 +260,7 @@ footer a:hover{color:var(--ink)}
 <main id="top">
 
 
-<div id="intro" role="img" aria-label="Hachi Life（ハチライフ）"><div class="lgx"><div class="bee" id="ibee"></div><div class="nmw"><div class="h5" id="ih5"><span style="--dx:200%"><b>H</b>elp</span><span style="--dx:100%"><b>A</b>ssurance</span><span style="--dx:0%"><b>C</b>are</span><span style="--dx:-100%"><b>H</b>eart</span><span style="--dx:-200%"><b>I</b>nspire</span></div><div class="nm" id="inm"></div></div></div></div>
+<div id="intro" role="img" aria-label="Hachi Life（ハチライフ）"><div class="lgx"><div class="bee" id="ibee"><img class="l1" src="lg-broom.png" alt=""><img class="l2" src="lg-bee.png" alt=""><img class="l3" src="lg-spark.png" alt=""></div><div class="nmw"><div class="h5" id="ih5"><span style="--dx:200%"><b>H</b>elp</span><span style="--dx:100%"><b>A</b>ssurance</span><span style="--dx:0%"><b>C</b>are</span><span style="--dx:-100%"><b>H</b>eart</span><span style="--dx:-200%"><b>I</b>nspire</span></div><div class="nm" id="inm"></div></div></div></div>
 <div class="hero" id="hero">
   <video src="film/s-dawn.mp4?v=2" poster="film/s-dawn.jpg" autoplay muted loop playsinline preload="auto" id="hv"></video>
   <div class="wrap">
@@ -462,17 +473,13 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();hero.c
 const html=n=>{let o='',c=0,em=false;for(const ch of t){if(ch==='['){o+='<em>';em=true;continue;}if(ch===']'){o+='</em>';em=false;continue;}if(c>=n)break;o+=ch==='\n'?'<br>':ch;c++;}if(em)o+='</em>';return o;};
 const p=[...t.replace(/[\[\]]/g,'')],wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{h.innerHTML='';
-// opening: the logo comes together from scattered pieces, then H-A-C-H-I becomes the name
+// opening: the broom is waiting, the bee flies in and takes it, then H-A-C-H-I becomes the name
 const bee=document.getElementById('ibee'),h5=document.getElementById('ih5'),nm=document.getElementById('inm');
-const W=bee.offsetWidth,BH=bee.offsetHeight,C=6,R=5,tw=Math.ceil(W/C),th=Math.ceil(BH/R);
-bee.classList.add('tl');
-for(let r=0;r<R;r++)for(let c=0;c<C;c++){const t=document.createElement('i'),x=c*tw,y=r*th;
-  t.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(tw+1)+'px;height:'+(th+1)+'px;background-size:'+W+'px auto;background-position:'+(-x)+'px '+(-y)+'px;transform:translate('+((Math.random()*2-1)*W*1.1).toFixed(0)+'px,'+((Math.random()*2-1)*W*1.1).toFixed(0)+'px) rotate('+((Math.random()*2-1)*140).toFixed(0)+'deg) scale(.35);transition-delay:'+(Math.random()*.75).toFixed(2)+'s';
-  bee.appendChild(t);}
-await wait(120);bee.classList.add('go');await wait(1500);
+await Promise.all([...bee.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+await wait(150);bee.classList.add('s1');await wait(650);bee.classList.add('s2');await wait(1750);
+bee.classList.add('s3');await wait(650);bee.classList.add('done');await wait(150);
 const ws=[...h5.children];for(const w of ws){w.classList.add('in');await wait(300);}
-await wait(500);bee.classList.remove('tl');bee.innerHTML='';
-await wait(600);h5.classList.add('mg');await wait(350);nm.classList.add('in');await wait(1500);
+await wait(1000);h5.classList.add('mg');await wait(350);nm.classList.add('in');await wait(1500);
 try{hv.currentTime=0;hv.play().catch(()=>{});}catch(e){}
 intro.classList.add('out');await wait(1500);
 for(let i=1;i<=p.length;i++){h.innerHTML=html(i)+'<span class="cur"></span>';const ch=p[i-1];await wait(ch==='、'||ch==='。'||ch==='\n'?360:110);}
