@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&text=HelpAsurancCtIi&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FBF7EE;--bg2:#F4ECD9;--ink:#2B2118;--ink2:#5d5043;--sub:#8d7f6c;--gold:#C9973A;--gold2:#E3B65A;--yel:#FFD84D;--org:#F08A1C;--line:#E9DFC8;--dark:#1E1812;
   --hd:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;--tx:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;--en:'Cormorant Garamond','Times New Roman',serif}
@@ -65,22 +66,21 @@ header.ov .lg img{display:none}header.ov .wm{display:block}
 #intro .bee img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;opacity:0;will-change:transform,opacity}
 #intro .bee .l1{transform-origin:46% 90%}
 #intro .bee.s1 .l1{animation:ibr .75s cubic-bezier(.3,1.3,.5,1) forwards}
-#intro .bee.s2 .l2{animation:ifly 1.75s cubic-bezier(.3,.1,.3,1) forwards}
 #intro .bee.s3 .l1{opacity:1;animation:iwig .5s ease}
 #intro .bee.s3 .l2{opacity:1;animation:none}
 #intro .bee.s3 .l3{animation:ispk .6s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes ibr{0%{opacity:0;transform:translateY(-34px) rotate(-16deg)}60%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes ifly{0%{opacity:0;transform:translate(70vw,-46vh) rotate(20deg) scale(.8)}12%{opacity:1}38%{transform:translate(34%,-44%) rotate(-10deg) scale(.95)}60%{transform:translate(12%,8%) rotate(7deg)}78%{transform:translate(-4%,-5%) rotate(-3deg)}90%{transform:translate(1.5%,1.5%) rotate(1deg)}100%{opacity:1;transform:none}}
 @keyframes iwig{30%{transform:rotate(-5deg)}65%{transform:rotate(3deg)}100%{transform:none}}
 @keyframes ispk{0%{opacity:0;transform:scale(.3) rotate(-30deg)}100%{opacity:1;transform:none}}
 #intro .nmw{position:relative;width:var(--w);height:calc(var(--w)*.2519)}
 #intro .nm{position:absolute;inset:0;background:url(logo.png) 0 100%/var(--w) auto no-repeat;opacity:0;transform:translateY(12px) scale(.94);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 #intro .nm.in{opacity:1;transform:none}
-#intro .h5{position:absolute;left:50%;top:50%;width:min(94vw,600px);transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(5,1fr);font-family:var(--en);font-weight:600;font-size:clamp(14px,4vw,25px);letter-spacing:.04em;color:var(--ink);text-align:center;white-space:nowrap}
-#intro .h5 span{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-#intro .h5 span b{font-weight:600;font-size:1.7em;color:var(--gold);margin-right:.02em}
+#intro .h5{position:absolute;left:50%;top:0;width:min(96vw,1000px);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:.15em .7em;font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Arial Rounded MT Bold',sans-serif;font-weight:800;font-size:clamp(25px,7vw,40px);line-height:1.25;letter-spacing:.01em;color:#3F2600;text-align:center;white-space:nowrap}
+#intro .h5 span{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+#intro .h5 span b{font-weight:800;color:#FF6600}
 #intro .h5 span.in{opacity:1;transform:none}
-#intro .h5.mg span{opacity:0;transform:translateX(var(--dx)) scale(.5);transition:opacity .6s ease .1s,transform .75s cubic-bezier(.6,0,.3,1)}
+#intro .h5.mg span{opacity:0;transform:scale(.6);transition:opacity .9s ease,transform 1s cubic-bezier(.6,0,.3,1)}
+#intro .nm{transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
 /* hero : sky + one line */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:left;color:#fff;overflow:hidden;background:#1b1612}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -499,10 +499,17 @@ const p=[...t.replace(/[\[\]]/g,'')],wait=ms=>new Promise(r=>setTimeout(r,ms));
 // opening: the broom is waiting, the bee flies in and takes it, then H-A-C-H-I becomes the name
 const bee=document.getElementById('ibee'),h5=document.getElementById('ih5'),nm=document.getElementById('inm');
 await Promise.all([...bee.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
-await wait(150);bee.classList.add('s1');await wait(650);bee.classList.add('s2');await wait(1750);
+await wait(150);bee.classList.add('s1');await wait(700);
+// the bee buzzes in on a wavy path, straight to the broom
+{const l2=bee.querySelector('.l2'),bw=bee.offsetWidth,X=innerWidth*.5+bw*.9,Y=-bw*.35,A=bw*.3,N=48,kf=[],T=2700;
+ const pos=q=>{const e=1-Math.pow(1-q,2.2);return[(1-e)*X,(1-e)*Y+Math.sin(q*Math.PI*2*3.5)*A*(1-q)];};
+ for(let i=0;i<=N;i++){const q=i/N,[x,y]=pos(q),[x2,y2]=pos(Math.min(1,q+.01));
+  const tilt=q<.97?Math.max(-22,Math.min(22,Math.atan2(y2-y,Math.abs(x2-x)+.001)*-57.3*.6)):0;
+  kf.push({transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+tilt.toFixed(1)+'deg)',opacity:Math.min(1,q*8)});}
+ if(l2.animate){l2.animate(kf,{duration:T,easing:'linear',fill:'forwards'});await wait(T);}l2.style.opacity=1;}
 bee.classList.add('s3');await wait(650);bee.classList.add('done');await wait(150);
-const ws=[...h5.children];for(const w of ws){w.classList.add('in');await wait(300);}
-await wait(1000);h5.classList.add('mg');await wait(350);nm.classList.add('in');await wait(1500);
+const ws=[...h5.children];for(const w of ws){w.classList.add('in');await wait(600);}
+await wait(1500);h5.classList.add('mg');await wait(700);nm.classList.add('in');await wait(1900);
 try{hv.currentTime=0;hv.play().catch(()=>{});}catch(e){}
 intro.classList.add('out');await wait(1500);
 for(let i=1;i<=p.length;i++){h.innerHTML=html(i)+'<span class="cur"></span>';const ch=p[i-1];await wait(ch==='、'||ch==='。'||ch==='\n'?360:110);}
