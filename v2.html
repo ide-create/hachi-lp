@@ -52,7 +52,7 @@ header.ov .lg img{display:none}header.ov .wm{display:block}
 #intro .bee .l1{transform-origin:46% 90%}
 #intro .bee.s1 .l1{animation:ibr .75s cubic-bezier(.3,1.3,.5,1) forwards}
 #intro .bee.s3 .l1{opacity:1;animation:iwig .5s ease}
-#intro .bee .fl{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+#intro .bee .fl{position:absolute;inset:0;margin:0;padding:0;display:block;border:0;background:none;opacity:0;will-change:transform,opacity}
 #intro .bee .fl img{opacity:1}
 #intro .bee .lw{transform-origin:73% 60%}
 #intro .bee.fly .lw{animation:iflap .13s ease-in-out infinite alternate}
@@ -485,9 +485,9 @@ await Promise.all([...bee.querySelectorAll('img')].map(i=>i.decode?i.decode().ca
 await wait(150);bee.classList.add('s1');await wait(700);
 // the bee buzzes in on a wavy path, straight to the broom
 {const l2=bee.querySelector('.fl'),bw=bee.offsetWidth,X=innerWidth*.5+bw*.9,Y=-bw*.35,A=bw*.3,N=48,kf=[],T=2700;
- const pos=q=>{const e=1-Math.pow(1-q,2.2);return[(1-e)*X,(1-e)*Y+Math.sin(q*Math.PI*2*3.5)*A*(1-q)];};
+ const pos=q=>{const e=1-Math.pow(1-q,1.5);return[(1-e)*X,(1-e)*Y+Math.sin(q*Math.PI*2*3.5)*A*Math.pow(1-q,1.25)];};
  for(let i=0;i<=N;i++){const q=i/N,[x,y]=pos(q),[x2,y2]=pos(Math.min(1,q+.01));
-  const tilt=q<.97?Math.max(-22,Math.min(22,Math.atan2(y2-y,Math.abs(x2-x)+.001)*-57.3*.6)):0;
+  const tilt=Math.max(-14,Math.min(14,Math.atan2(y2-y,Math.abs(x2-x)+.001)*-57.3*.45))*Math.pow(1-q,1.2);
   kf.push({transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+tilt.toFixed(1)+'deg)',opacity:Math.min(1,q*8)});}
  bee.classList.add('fly');if(l2.animate){l2.animate(kf,{duration:T,easing:'linear',fill:'forwards'});await wait(T);}l2.style.opacity=1;await wait(260);bee.classList.remove('fly');}
 bee.classList.add('s3');await wait(650);bee.classList.add('done');await wait(150);
