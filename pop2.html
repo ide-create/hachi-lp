@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF3EA">
+<title>【サンプル】ポップなデザイン｜Hachi Life</title>
+<meta name="description" content="名古屋の家事代行・家政婦サービス、Hachi Life（ハチライフ）。いつも同じフィリピン人スタッフが、毎週同じ曜日に伺います。リビング・キッチン・浴室・トイレ・洗面台・玄関・窓拭きが月額に入って、週1〜3回・1回4時間・月54,500円〜（税込・入会金0円）。東区・千種区・昭和区・名東区・瑞穂区対応。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hachi Life（ハチライフ）">
+<meta property="og:title" content="名古屋の家事代行・家政婦｜Hachi Life（ハチライフ）月54,500円〜">
+<meta property="og:description" content="名古屋で一番、主婦と女性を助ける。いつも同じフィリピン人スタッフによる定期の家事代行。週1〜3回・1回4時間・入会金0円。">
+<meta property="og:url" content="https://hachi-lp-eta.vercel.app/">
+<meta property="og:image" content="https://hachi-lp-eta.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "HACHI LIFE（ハチライフ）", "description": "名古屋の家事代行・家政婦サービス。いつも同じフィリピン人スタッフが毎週伺う、定期の家事代行。", "url": "https://hachi-lp-eta.vercel.app/", "telephone": "+81-565-42-5002", "image": "https://hachi-lp-eta.vercel.app/og.jpg", "priceRange": "¥54,500〜¥166,000", "address": {"@type": "PostalAddress", "addressLocality": "名古屋市", "addressRegion": "愛知県", "addressCountry": "JP"}, "areaServed": ["名古屋市東区", "名古屋市千種区", "名古屋市昭和区", "名古屋市名東区", "名古屋市瑞穂区"], "parentOrganization": {"@type": "Organization", "name": "サンエスサービス株式会社"}, "makesOffer": [{"@type": "Offer", "name": "週1回", "price": "54500", "priceCurrency": "JPY"}, {"@type": "Offer", "name": "週2回", "price": "109000", "priceCurrency": "JPY"}, {"@type": "Offer", "name": "週3回", "price": "166000", "priceCurrency": "JPY"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "留守中もお願いできますか。", "acceptedAnswer": {"@type": "Answer", "text": "はい。鍵をお預かりし、お留守のあいだに作業を終えます。退出時には施錠の写真をアプリでお届けします。"}}, {"@type": "Question", "name": "英語が話せなくても大丈夫ですか。", "acceptedAnswer": {"@type": "Answer", "text": "大丈夫です。ご要望は日本語で書いていただくと、英語に翻訳されて担当に届きます。ご報告も日本語で届きます。"}}, {"@type": "Question", "name": "掃除の道具や洗剤は、用意が必要ですか。", "acceptedAnswer": {"@type": "Answer", "text": "ご用意は不要です。ブラシ、クロス、基本の洗剤は担当が持参します。掃除機だけ、ご家庭のものをお借りします。"}}, {"@type": "Question", "name": "契約の期間と、やめる時の決まりは。", "acceptedAnswer": {"@type": "Answer", "text": "年間契約で、1年ごとに更新します。お支払いは月額です。やめる場合は、1か月前までにご連絡ください。月の途中でやめる場合も、その月の料金は1か月分をいただきます。"}}, {"@type": "Question", "name": "月額のほかに、費用はかかりますか。", "acceptedAnswer": {"@type": "Answer", "text": "基本のお掃除だけなら、月額のほかにはかかりません。寝室や洗濯などを足す場合だけ、オプションの料金がかかります。"}}, {"@type": "Question", "name": "どの地域に来てもらえますか。", "acceptedAnswer": {"@type": "Answer", "text": "名古屋市の東区・千種区・昭和区・名東区・瑞穂区と、その近くに伺います。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Hachi Life", "alternateName": ["ハチライフ", "HACHI LIFE（ハチライフ）"], "url": "https://hachi-lp-eta.vercel.app/"}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EE;--bg2:#F4ECD9;--ink:#2B2118;--ink2:#5d5043;--sub:#8d7f6c;--gold:#C9973A;--gold2:#E3B65A;--yel:#FFD84D;--org:#F08A1C;--line:#E9DFC8;--dark:#1E1812;
+  --hd:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;--tx:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;--en:'Cormorant Garamond','Times New Roman',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--tx);font-weight:500;font-size:16px;line-height:1.95;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+.smp{background:var(--dark);color:#e8dcc2;text-align:center;font-size:12px;font-weight:700;padding:6px 12px;letter-spacing:.06em}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;height:66px}
+.hd .lg img{height:54px;width:auto}
+.hd nav{margin-left:auto;display:flex;gap:26px;font-weight:700;font-size:14px;letter-spacing:.04em}
+.hd nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--hd);font-weight:700;border-radius:99px;padding:14px 30px;background:var(--ink);color:#fff;font-size:15px;letter-spacing:.05em;transition:transform .15s,background .15s;box-shadow:0 10px 24px rgba(43,33,24,.18)}
+.btn:hover{transform:translateY(-2px);background:#000}
+.btn.s{padding:10px 20px;font-size:13.5px;box-shadow:none}
+.btn.y{background:var(--yel);color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.25)}.btn.y:hover{background:#ffe27a}
+.btn.w{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:none;backdrop-filter:blur(4px)}.btn.w:hover{background:rgba(255,255,255,.26)}
+@media(max-width:820px){.hd nav{display:none}.hd .btn{margin-left:auto}}
+header{transition:background .35s,border-color .35s,color .35s}
+header.ov{background:linear-gradient(180deg,rgba(20,15,10,.6),rgba(20,15,10,0));border-bottom:0;padding-bottom:1px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+header.ov nav a{text-shadow:0 1px 8px rgba(0,0,0,.5)}header.ov nav a:hover{color:var(--yel)}
+header.ov .btn{background:var(--yel);color:var(--ink)}
+.hd .wm{display:none;font-family:var(--en);font-weight:600;font-size:27px;letter-spacing:.14em;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+header.ov .lg img{display:none}header.ov .wm{display:block}
+.hero{margin-top:-67px}
+/* opening : logo, then the film */
+#intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity 1.5s ease,visibility 1.5s}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+#intro .lgx{--w:min(56vw,270px);width:var(--w);position:relative;transition:transform 1.6s ease}
+#intro.out .lgx{transform:scale(1.08)}
+#intro .bee{position:relative;width:var(--w);height:calc(var(--w)*.8654)}
+#intro .bee:before{content:"";position:absolute;inset:0;background:url(logo.png) 0 0/var(--w) auto no-repeat;opacity:0}
+#intro .bee.done:before{opacity:1}
+#intro .bee.done img{opacity:0!important;animation:none!important}
+#intro .bee img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;opacity:0;will-change:transform,opacity}
+#intro .bee .l1{transform-origin:46% 90%}
+#intro .bee.s1 .l1{animation:ibr .75s cubic-bezier(.3,1.3,.5,1) forwards}
+#intro .bee.s3 .l1{opacity:1;animation:iwig .5s ease}
+#intro .bee .fl{position:absolute;inset:0;margin:0;padding:0;display:block;border:0;background:none;opacity:0;will-change:transform,opacity}
+#intro .bee .fl img{opacity:1}
+#intro .bee .lw{transform-origin:73% 60%}
+#intro .bee.fly .lw{animation:iflap .13s ease-in-out infinite alternate}
+#intro .bee.s3 .fl{opacity:1}
+#intro .bee.done .fl{opacity:0}
+@keyframes iflap{0%{transform:rotate(-20deg) scale(1.04,.78)}100%{transform:rotate(13deg) scale(.96,1.08)}}
+#intro .bee.s3 .l3{animation:ispk .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ibr{0%{opacity:0;transform:translateY(-34px) rotate(-16deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes iwig{30%{transform:rotate(-5deg)}65%{transform:rotate(3deg)}100%{transform:none}}
+@keyframes ispk{0%{opacity:0;transform:scale(.3) rotate(-30deg)}100%{opacity:1;transform:none}}
+#intro .nmw{position:relative;width:var(--w);height:calc(var(--w)*.2519)}
+#intro .nm{position:absolute;inset:0;background:url(logo.png) 0 100%/var(--w) auto no-repeat;opacity:0;transform:translateY(12px) scale(.94);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+#intro .nm.in{opacity:1;transform:none}
+#intro .h5{position:absolute;left:50%;top:0;width:min(96vw,1000px);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:.15em .7em;font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Arial Rounded MT Bold',sans-serif;font-weight:800;font-size:clamp(25px,7vw,40px);line-height:1.25;letter-spacing:.01em;color:#3F2600;text-align:center;white-space:nowrap}
+#intro .h5 span{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+#intro .h5 span b{font-weight:800;color:#FF6600}
+#intro .h5 span.in{opacity:1;transform:none}
+#intro .h5.mg span{opacity:0;transform:scale(.6);transition:opacity .5s ease,transform .6s cubic-bezier(.6,0,.3,1)}
+#intro .nm{transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#intro{background:#FAF3EA}
+#intro .lgx.v{--w:min(100vw,50vh,460px);margin-top:-8vh}
+#intro .lgx.v video{display:block;width:var(--w);height:auto;aspect-ratio:896/1008;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+#intro .lgx.v .h5{top:73%}
+#intro .lgx.v .cv{position:absolute;left:-2px;right:-2px;top:69.6%;bottom:-2px;background:linear-gradient(180deg,rgba(250,243,234,0),#FAF3EA 9%);transition:opacity 1.1s ease}
+#intro .lgx.v .nm2{position:absolute;left:8.6%;top:70.2%;width:84.2%;aspect-ratio:520/131;background:url(logo.png) 0 100%/100% auto no-repeat;opacity:0;transform:translateY(10px) scale(.95);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#intro .lgx.v .nm2.in{opacity:1;transform:none}
+/* hero : sky + one line */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:left;color:#fff;overflow:hidden;background:#1b1612}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,15,10,.5) 0%,rgba(20,15,10,.3) 45%,rgba(20,15,10,0) 75%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:90px}
+h1{font-family:var(--hd);font-weight:600;font-size:clamp(30px,4.6vw,60px);line-height:1.6;letter-spacing:.1em;min-height:3.2em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+h1 span{display:inline-block;white-space:nowrap}
+h1 em{font-style:normal;color:var(--yel)}
+h1 .cur{display:inline-block;width:2px;height:1em;background:var(--yel);margin-left:.12em;vertical-align:-.1em;animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hs{font-size:clamp(15px,1.9vw,20px);font-weight:600;letter-spacing:.16em;margin:22px 0 30px;color:#f6efdf;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hs i{display:inline-block;width:1px;height:1em;background:rgba(255,255,255,.6);margin:0 16px;vertical-align:-.12em}
+.hero .hs,.hero .cta{opacity:0;transform:translateY(12px);transition:opacity .9s,transform .9s}
+.hero.done .hs,.hero.done .cta{opacity:1;transform:none}.hero.done .cta{transition-delay:.25s}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .dn{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:22px;font-family:var(--en);font-weight:600;font-size:13px;letter-spacing:.3em;color:#e9dfc8}
+.hero .dn:after{content:"";display:block;width:1px;height:30px;background:var(--yel);margin:8px auto 0}
+@media(max-width:820px){.hero{align-items:flex-end}.hero video{object-position:38% 50%}.hero:after{background:linear-gradient(180deg,rgba(20,15,10,0) 0%,rgba(20,15,10,.1) 38%,rgba(20,15,10,.82) 74%)}.hero .wrap{padding-bottom:56px}.hero .dn{display:none}}
+@media(max-width:700px){h1{font-size:8.6vw;min-height:4.8em}.hs i{margin:0 10px}}
+@media(prefers-reduced-motion:reduce){h1 .cur{animation:none}}
+/* app screens */
+.phn{width:min(270px,72vw);margin:0 auto;border:9px solid #2B2118;border-radius:38px;overflow:hidden;background:#FBFAF7;box-shadow:0 26px 50px rgba(43,33,24,.2)}
+.phn img{width:100%;height:auto;display:block}
+.spot{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;margin-top:64px;text-align:left}
+.spot h3{font-family:var(--hd);font-weight:700;font-size:clamp(21px,2.8vw,30px);line-height:1.6;letter-spacing:.05em;margin:8px 0 12px}
+.spot p{color:var(--ink2);max-width:30em}
+.spot ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:520px}
+.spot li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 2px;font-weight:700;font-size:14.5px}
+.spot li b{color:#8a6410;white-space:nowrap}
+.spot .fn,.scr .fn{font-size:12.5px;color:var(--sub);margin-top:14px}
+.scr{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px;margin:64px auto 0;max-width:820px}
+.scr figure{text-align:center}
+.scr figcaption{margin-top:22px}
+.scr figcaption b{display:block;font-family:var(--hd);font-weight:700;font-size:19px;letter-spacing:.05em}
+.scr figcaption span{display:block;font-size:14px;color:var(--ink2);line-height:1.8;max-width:22em;margin:4px auto 0}
+@media(max-width:820px){.spot{grid-template-columns:1fr;gap:34px;margin-top:48px}.spot ul{grid-template-columns:1fr}.scr{grid-template-columns:1fr;margin-top:48px}}
+/* our heart */
+.mvv{background:#fff;border-top:1px solid var(--line)}
+.mvv .big{font-family:var(--hd);font-weight:600;font-size:clamp(22px,3.6vw,40px);line-height:1.7;letter-spacing:.08em;margin-top:26px}
+.mvv .big em{font-style:normal;background:linear-gradient(transparent 66%,var(--yel) 66%)}
+.mvv .sub{font-family:var(--hd);font-size:clamp(15px,2vw,20px);line-height:1.9;color:var(--ink2);margin-top:14px;letter-spacing:.06em}
+.mvv .vals{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,2vw,26px);margin:48px auto 0;width:min(100%,860px)}
+.hex{width:clamp(50px,11vw,104px);aspect-ratio:104/116;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:600;font-size:clamp(28px,6vw,58px);color:var(--gold);line-height:1}
+.hex:before{content:"";position:absolute;inset:0;background:var(--gold2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex:after{content:"";position:absolute;inset:1.5px;background:#FFFBEF;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.mvv .hex span{position:relative;z-index:1}
+.mvv .v b{display:block;font-family:var(--en);font-weight:600;font-size:clamp(12px,2.2vw,22px);margin-top:8px;letter-spacing:.06em}
+.mvv .v small{display:block;font-size:clamp(10px,1.6vw,14.5px);color:var(--ink2);font-weight:700;white-space:nowrap}
+/* section base */
+section{padding:84px 0}
+.ey{font-family:var(--en);font-weight:600;font-size:17px;letter-spacing:.26em;color:var(--gold)}
+h2{font-family:var(--hd);font-weight:700;font-size:clamp(24px,3.3vw,36px);line-height:1.55;margin:6px 0 14px;letter-spacing:.05em;text-wrap:balance}
+.sl{color:var(--ink2);max-width:36em}
+.ctr{text-align:center}.ctr .sl{margin:0 auto}
+/* MVV : typewriter on paper */
+/* base */
+.base{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:38px}
+.base div{text-align:center;font-weight:700;font-size:14px}
+.base .hex{width:100%;max-width:104px;font-size:0}
+.base .hex:before{background:var(--gold2)}.base .hex:after{background:#fff;inset:1.5px}
+.base .hex svg{position:relative;z-index:1;width:42%;height:42%;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.base div>span{display:block;margin-top:8px}
+@media(max-width:820px){.base{grid-template-columns:repeat(4,1fr);gap:16px 8px}}
+.free{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
+.free span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 16px;font-weight:700;font-size:13.5px}
+.free span b{color:var(--gold);margin-right:6px}
+/* scenes */
+.scn{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+.sc figure{background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(43,33,24,.08)}
+.sc video{width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9dfc6}
+.sc figcaption{padding:16px 20px 20px;text-align:left}
+.sc figcaption b{font-family:var(--hd);font-weight:700;font-size:17px;display:block;letter-spacing:.04em}
+.sc figcaption span{font-size:13.5px;color:var(--ink2);line-height:1.75;display:block}
+@media(max-width:820px){.sc{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}.sc video{aspect-ratio:16/11}}
+/* scroll stage */
+.stg{position:relative;height:400vh;background:#1b1612}
+.stg .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+.sd{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.sd.on{opacity:1;visibility:visible}
+.sd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease-out}
+.sd.on video{transform:scale(1)}
+.sd:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,10,.2) 0%,rgba(20,15,10,.08) 40%,rgba(20,15,10,.78) 100%)}
+.sd .tx{position:absolute;z-index:2;left:max(22px,calc((100vw - 1080px)/2 + 22px));right:22px;bottom:112px;max-width:540px}
+.sd .tx>*{opacity:0;transform:translateY(14px);transition:opacity .9s ease .25s,transform .9s ease .25s}
+.sd.on .tx>*{opacity:1;transform:none}
+.sd.on .tx>*:nth-child(2){transition-delay:.38s}.sd.on .tx>*:nth-child(3){transition-delay:.5s}.sd.on .tx>*:nth-child(4){transition-delay:.62s}
+.sd .ey{color:var(--yel)}
+.sd h2{text-shadow:0 2px 16px rgba(0,0,0,.45);margin:8px 0 12px}
+.sd p{color:#f1e9d8;text-shadow:0 1px 10px rgba(0,0,0,.45);max-width:30em}
+.sd .wd{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sd .wd span{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:3px 16px;font-weight:700;font-size:14px;background:rgba(0,0,0,.2)}
+.sd .map{position:absolute;z-index:2;right:max(40px,calc((100vw - 1080px)/2 + 40px));top:50%;transform:translateY(-50%);width:min(580px,46vw);pointer-events:none}
+.sd .map svg{width:100%;height:auto;overflow:visible}
+.sd .map text{font-family:var(--en);font-size:14px;letter-spacing:.2em;fill:#fff}
+.stg .cnt{position:absolute;z-index:3;left:max(22px,calc((100vw - 1080px)/2 + 22px));bottom:calc(44px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:18px;font-family:var(--en);font-size:16px;letter-spacing:.12em}
+.stg .cbar{width:220px;max-width:40vw;height:1px;background:rgba(255,255,255,.3);position:relative}
+.stg .cbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--yel);width:25%;transition:width .8s ease}
+@media(max-width:820px){.sd video{object-position:var(--ox,50%) 50%}.sd .map{right:auto;left:50%;top:40%;transform:translate(-50%,-50%);width:min(430px,96vw)}.sd .tx{bottom:96px}}
+@media(prefers-reduced-motion:reduce){.sd,.sd video,.sd .tx>*{transition:none}}
+/* price */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.pc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 24px 26px;text-align:center;position:relative;display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(43,33,24,.05)}
+.pc.rec{border:1.5px solid var(--gold);background:linear-gradient(180deg,#FFFBEF,#fff);box-shadow:0 16px 36px rgba(201,151,58,.18)}
+.pc .rb{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--yel);font-weight:700;font-size:12px;border-radius:99px;padding:2px 16px;white-space:nowrap;letter-spacing:.1em}
+.pc h3{font-family:var(--hd);font-weight:700;font-size:19px;letter-spacing:.08em}
+.pc .yen{font-family:var(--en);font-weight:600;font-size:52px;line-height:1.15;margin:6px 0 0;letter-spacing:.01em}
+.pc .yen small{font-family:var(--tx);font-size:13.5px;margin-left:4px;font-weight:700}
+.pc .nt{font-size:13px;color:var(--sub)}
+.pc ul{list-style:none;text-align:left;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:700;display:grid;gap:7px}
+.pc li{padding-left:22px;position:relative;line-height:1.65}
+.pc li:before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:5px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.pc li.pl{color:#8a6410}
+@media(max-width:820px){.pr{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;gap:24px}}
+.opt{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px;box-shadow:0 10px 26px rgba(43,33,24,.05)}
+.opt h3{font-family:var(--hd);font-weight:700;font-size:20px;letter-spacing:.05em}
+.opt p{font-size:14px;color:var(--ink2)}
+.og{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px;margin-top:10px}
+.og div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.og div small{display:block;font-weight:500;font-size:12px;color:var(--sub);line-height:1.5}
+.og div b{font-weight:700;white-space:nowrap;color:#8a6410}
+@media(max-width:700px){.og{grid-template-columns:1fr}.opt{padding:24px 20px}}
+.fn{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.85}
+/* english */
+.eng{background:var(--bg2)}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.bub{display:grid;gap:12px}
+.bub div{background:#fff;border-radius:18px 18px 18px 4px;padding:12px 20px;font-family:var(--en);font-weight:600;font-size:22px;line-height:1.4;max-width:17em;box-shadow:0 8px 22px rgba(43,33,24,.07)}
+.bub div small{display:block;font-family:var(--tx);font-weight:500;font-size:12.5px;color:var(--sub)}
+.bub div:nth-child(even){justify-self:end;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px}
+.bub div:nth-child(even) small{color:#d9ccb2}
+@media(max-width:820px){.eg{grid-template-columns:1fr;gap:26px}}
+/* area film */
+.area{position:relative;color:#fff;padding:0;overflow:hidden;background:#1b1612}
+.area video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.area:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,15,10,.74),rgba(20,15,10,.28))}
+.area .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:96px}
+.area h2{text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.area .ey{color:var(--yel)}
+.area .ag{display:grid;grid-template-columns:1fr minmax(0,360px);gap:30px;align-items:center}.area .map svg{width:100%;height:auto;overflow:visible}.area .map text{font-family:var(--en);font-size:14px;letter-spacing:.2em;fill:#fff}@media(max-width:820px){.area .ag{grid-template-columns:1fr}.area .map{max-width:300px;margin:0 auto}}
+.wards{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.wards span{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:5px 20px;font-weight:700;background:rgba(0,0,0,.2);backdrop-filter:blur(4px)}
+/* trust */
+.tr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
+.tc{background:#fff;border-radius:18px;padding:24px 22px;border:1px solid var(--line)}
+.tc i{display:block;font-style:normal;font-family:var(--en);font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--gold)}
+.tc h3{font-family:var(--hd);font-weight:700;font-size:17.5px;line-height:1.55;margin:4px 0 6px}
+.tc p{font-size:14px;color:var(--ink2);line-height:1.85}
+@media(max-width:900px){.tr{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.tr{grid-template-columns:1fr}}
+.dress{margin-top:24px;border-top:1px solid var(--line);padding:22px 4px 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.dress b{font-weight:700;margin-right:8px;letter-spacing:.06em}
+.dress span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-weight:700;font-size:13.5px}
+/* flow */
+.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px;counter-reset:s}
+.fl div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px 20px 22px;text-align:left}
+.fl div:before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--en);font-weight:600;font-size:34px;line-height:1;color:var(--gold);margin-bottom:10px}
+.fl b{font-family:var(--hd);font-weight:700;font-size:17px;display:block}
+.fl span{font-size:13.5px;color:var(--ink2);line-height:1.8;display:block;margin-top:4px}
+@media(max-width:820px){.fl{grid-template-columns:repeat(2,1fr)}}
+/* faq */
+.fq{max-width:760px;margin:32px auto 0;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px}
+summary{cursor:pointer;list-style:none;font-weight:700;padding:16px 30px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px}
+details[open] summary:after{content:"−"}
+details p{padding:0 0 18px;font-size:14.5px;color:var(--ink2)}
+/* cta + footer */
+.last{background:var(--bg);text-align:center;padding:96px 0 104px}
+.last .card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--gold2);border-radius:28px;padding:54px 28px 50px;box-shadow:0 18px 50px rgba(120,90,30,.1)}
+.last .card>img{height:92px;margin:0 auto 14px;display:block}
+.last p{max-width:30em;margin:0 auto 28px;color:var(--ink2)}
+.last .tel{margin-top:26px;font-family:var(--en);font-weight:600;font-size:32px;letter-spacing:.06em;user-select:all;color:var(--ink)}
+.last small{display:block;font-family:var(--tx);font-size:12.5px;font-weight:500;color:var(--ink2);letter-spacing:0}
+footer{background:#fff;border-top:1px solid var(--line);color:var(--ink2);font-size:13px;padding:34px 0 40px}
+footer .fg{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer img{height:56px}
+footer a:hover{color:var(--ink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ===== POP : drawn from the logo (ink outline, orange, bee yellow, cream) ===== */
+:root{--bg:#FAF3EA;--bg2:#FFF1B8;--ink:#3F2600;--ink2:#6a4f2c;--sub:#9a8364;--gold:#FF6600;--gold2:#3F2600;--yel:#FFE500;--org:#FF6600;--line:#EAD9BD;--dark:#3F2600;
+  --hd:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Arial Rounded MT Bold',sans-serif;--tx:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Arial Rounded MT Bold',sans-serif;--en:'M PLUS Rounded 1c','Arial Rounded MT Bold',sans-serif;
+  --ol:3px solid var(--ink);--sh:0 6px 0 var(--ink)}
+body{font-weight:500;line-height:1.9}
+.smp{background:var(--ink);color:#FFE500}
+header,header.ov{background:rgba(250,243,234,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid var(--ink);padding-bottom:0;color:var(--ink)}
+header.ov nav a{text-shadow:none}header.ov nav a:hover,.hd nav a:hover{color:var(--org)}
+header.ov .lg img{display:block}header.ov .wm{display:none}
+.hd nav{font-weight:800}
+.btn,header.ov .btn{font-weight:800;background:var(--org);color:#fff;border:var(--ol);box-shadow:0 5px 0 var(--ink);letter-spacing:.03em}
+.btn:hover{background:#ff7d1f;transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn.s{box-shadow:0 4px 0 var(--ink);padding:8px 18px}
+.btn.y{background:var(--org);color:#fff;box-shadow:0 6px 0 var(--ink)}.btn.y:hover{background:#ff7d1f;box-shadow:0 4px 0 var(--ink)}
+.btn.w{background:#fff;color:var(--ink);border:var(--ol);box-shadow:0 6px 0 var(--ink);backdrop-filter:none}.btn.w:hover{background:#fff;box-shadow:0 4px 0 var(--ink)}
+/* hero */
+.hero{margin-top:0;min-height:calc(100svh - 69px);background:var(--bg);color:var(--ink);align-items:center;overflow:hidden}
+.hero:after{display:none}
+.hero .wrap.hg{display:grid;grid-template-columns:1.35fr .8fr;align-items:center;gap:20px;padding-top:40px;padding-bottom:110px}
+h1{font-weight:900;font-size:clamp(30px,4.2vw,54px);line-height:1.45;letter-spacing:.03em;text-shadow:none;min-height:3em}
+h1 em{color:var(--org)}
+h1 .cur{background:var(--ink);width:4px;border-radius:2px}
+.hs{display:inline-block;background:#fff;border:var(--ol);border-radius:99px;padding:5px 22px;color:var(--ink);text-shadow:none;font-weight:800;letter-spacing:.05em;margin:20px 0 26px}
+.hs i{background:var(--ink);width:2px}
+.mas{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.mas .blob{position:absolute;inset:6%;border-radius:50%;background:var(--yel);border:var(--ol);box-shadow:0 10px 0 var(--ink)}
+.mas .bz{position:absolute;left:9%;right:9%;top:13%;aspect-ratio:520/450;animation:bob 3.2s ease-in-out infinite}
+.mas .bz img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+.mas .wg{transform-origin:73% 60%;animation:flap .22s ease-in-out infinite alternate}
+.mas .sp{animation:twk 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4.5%) rotate(-2deg)}}
+@keyframes flap{0%{transform:rotate(-12deg) scale(1.02,.86)}100%{transform:rotate(8deg) scale(.98,1.05)}}
+@keyframes twk{50%{opacity:.25;transform:scale(.96)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:64px;background:var(--yel);border-top:var(--ol);border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleX(1.25)}
+@media(max-width:820px){.hero{align-items:stretch;min-height:0}.hero .wrap.hg{grid-template-columns:1fr;padding-top:26px;padding-bottom:96px;gap:8px}.mas{order:-1;width:min(70vw,300px)}.ht{text-align:center}.cta{justify-content:center}.wave{height:44px;transform:scaleX(1.6)}}
+@media(max-width:700px){h1{font-size:8.6vw;min-height:4.4em}.hs{font-size:14px;padding:4px 16px}.fl div{padding:20px 14px 18px}.fl b{font-size:15px}}
+/* section base */
+section{padding:80px 0}
+.ey{display:inline-block;font-weight:800;font-size:13.5px;letter-spacing:.16em;color:#fff;background:var(--org);border:2.5px solid var(--ink);border-radius:99px;padding:0 16px;line-height:1.9}
+h2{font-weight:900;letter-spacing:.02em;line-height:1.45;margin-top:12px}
+#service{background:var(--yel);border-bottom:var(--ol)}
+#service .sl{color:var(--ink)}
+.base .hex:before{background:var(--ink)}.base .hex:after{inset:3px;background:#fff}
+.base .hex svg{stroke:var(--org);stroke-width:2.3}
+.base div{font-weight:800}
+.free span,.dress span{border:2.5px solid var(--ink);font-weight:800;background:#fff}.free span b{color:var(--org)}
+/* scroll stage as a framed picture */
+.stg{background:var(--bg)}
+.stg .pin{color:var(--ink);border-bottom:var(--ol)}
+.sd:after{display:none}
+.sd video,.sd.on video{inset:auto;left:max(22px,calc((100vw - 1080px)/2 + 22px));top:50%;width:min(56vw,640px);height:auto;aspect-ratio:4/3;transform:translateY(-50%);transition:none;border:4px solid var(--ink);border-radius:30px;box-shadow:0 10px 0 var(--ink);background:#eadfc8}
+.sd:first-child video{filter:brightness(.74)}
+.sd .map{right:auto;left:max(22px,calc((100vw - 1080px)/2 + 22px));top:50%;width:min(56vw,640px);height:auto;aspect-ratio:4/3;transform:translateY(-50%);display:flex;align-items:center;justify-content:center}
+.sd .map svg{width:74%}
+.sd .map text{font-weight:800;letter-spacing:.12em}
+.sd .tx{left:auto;right:max(22px,calc((100vw - 1080px)/2 + 22px));bottom:auto;top:50%;transform:translateY(-50%);width:min(34vw,380px);max-width:none}
+.sd .tx>*{transform:translateY(14px)}
+.sd .ey{color:#fff}
+.sd h2{text-shadow:none}.sd p{color:var(--ink2);text-shadow:none}
+.sd .wd span{background:#fff;color:var(--ink);border:2.5px solid var(--ink);font-weight:800}
+.stg .cnt{font-weight:800;color:var(--ink);left:50%;transform:translateX(-50%);bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.stg .cbar{height:6px;border-radius:6px;background:#fff;border:2px solid var(--ink);box-sizing:content-box}
+.stg .cbar i{top:0;height:6px;border-radius:6px;background:var(--org)}
+@media(max-width:820px){.sd video,.sd.on video,.sd .map{left:5vw;width:90vw;top:calc(84px + 33.75vw);object-position:var(--ox,50%) 50%}.sd .tx{right:5vw;left:5vw;width:auto;top:calc(110px + 67.5vw);transform:none;text-align:left}.sd .tx>*{transform:translateY(14px)}.sd.on .tx>*{transform:none}.sd h2{font-size:23px;margin:8px 0 6px}.sd p{font-size:14.5px;line-height:1.75}}
+/* price */
+.pc,.opt,.tc,.fl div,details,.last .card{border:var(--ol);box-shadow:var(--sh);border-radius:24px}
+.pc.rec{border:var(--ol);background:#FFF6B8;box-shadow:0 6px 0 var(--org)}
+.pc .rb{background:var(--org);color:#fff;border:2.5px solid var(--ink);top:-16px;font-weight:800}
+.pc h3,.opt h3,.tc h3,.fl b,.spot h3,.scr figcaption b{font-weight:900}
+.pc .yen{font-weight:900;color:var(--org);font-size:46px;letter-spacing:0}
+.pc .yen small{color:var(--ink)}
+.pc ul{border-top:2px dashed var(--line)}
+.pc li:before,.pc li.pl:before{border-color:var(--org);border-width:3px;width:10px;height:6px}
+.pc li.pl{color:#c24e00}
+.og div{border-bottom:2px dashed var(--line)}.og div b,.spot li b{color:#c24e00;font-weight:800}
+.spot li{border-bottom:2px dashed var(--line)}
+.phn{border:9px solid var(--ink);box-shadow:0 10px 0 var(--ink)}
+/* english */
+.eng{background:var(--bg2);border-top:var(--ol);border-bottom:var(--ol)}
+.bub div{border:var(--ol);box-shadow:0 5px 0 var(--ink);font-weight:800;font-size:19px;border-radius:22px 22px 22px 6px}
+.bub div:nth-child(even){background:var(--org);color:#fff;border-radius:22px 22px 6px 22px}
+.bub div:nth-child(even) small{color:#ffe3cf}
+/* trust, flow, faq */
+.tc i{font-weight:800;letter-spacing:.12em;font-size:12.5px;color:var(--org)}
+.dress{border-top:2px dashed var(--line)}
+#flow{background:var(--yel)!important;border-top:var(--ol)!important;border-bottom:var(--ol)!important}
+.fl div{background:#fff}
+.fl div:before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--org);color:#fff;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+details{border-radius:18px;box-shadow:0 5px 0 var(--ink)}
+summary{font-weight:800}summary:after{color:var(--org);font-weight:900}
+/* heart */
+.mvv{background:var(--bg2);border-top:var(--ol)}
+.mvv .big{font-weight:900;letter-spacing:.03em}.mvv .big em{background:linear-gradient(transparent 62%,#fff 62%)}
+.mvv .sub{font-weight:700}
+.hex{color:var(--org);font-weight:900}.hex:before{background:var(--ink)}.hex:after{inset:3px;background:#fff}
+.mvv .v b{font-weight:900}
+/* cta + footer */
+.last{background:var(--org);border-top:var(--ol)}
+.last .card{box-shadow:0 10px 0 var(--ink)}
+.last .tel{font-weight:900;letter-spacing:.02em}
+footer{background:var(--bg);border-top:var(--ol);font-weight:700}
+@media(prefers-reduced-motion:reduce){.mas .bz,.mas .wg,.mas .sp{animation:none}}
+</style>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFVD978D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  gtag('js', new Date());
+</script>
+<script src="/track.js" defer></script>
+</head>
+<body>
+<div class="smp">これはポップなデザインのサンプルです（公開中のサイトは変わっていません）</div>
+<header><div class="wrap hd">
+  <a class="lg" href="#top"><img src="logo.png" alt="Hachi Life"><span class="wm" aria-hidden="true">Hachi Life</span></a>
+  <nav><a href="#service">サービス</a><a href="#price">料金</a><a href="#trust">安心</a><a href="#flow">ご利用の流れ</a><a href="#faq">よくあるご質問</a></nav>
+  <a class="btn s" href="request.html">ご相談・資料請求</a>
+</div></header>
+
+<main id="top">
+
+
+<div id="intro" role="img" aria-label="Hachi Life（ハチライフ）"><div class="lgx v"><video id="iv" src="film/logo-in.mp4?v=2" poster="film/logo-in.jpg" muted playsinline preload="auto"></video><div class="cv" id="icv"></div><div class="nm2" id="inm2"></div><div class="h5" id="ih5"><span><b>H</b>elp</span><span><b>A</b>ssurance</span><span><b>C</b>are</span><span><b>H</b>eart</span><span><b>I</b>nspire</span></div></div></div>
+<div class="hero" id="hero">
+  <div class="wrap hg">
+    <div class="ht">
+      <h1 id="tw" aria-label="名古屋で一番、主婦と女性を助ける。"><span>名古屋で一番、</span><br><span>主婦と女性を</span><span>助ける。</span></h1>
+      <p class="hs">名古屋の家事代行<i></i>月54,500円〜</p>
+      <div class="cta"><a class="btn y" href="request.html">ご相談・資料請求（無料）</a><a class="btn w" href="#price">料金を見る</a></div>
+    </div>
+    <div class="mas" aria-hidden="true"><i class="blob"></i><div class="bz"><img src="lg-broom.png" alt=""><img class="wg" src="lg-wing.png" alt=""><img src="lg-bee.png" alt=""><img class="sp" src="lg-spark.png" alt=""></div></div>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</div>
+
+<div class="stg" id="area">
+  <div class="pin">
+    <div class="sd on">
+      <video style="--ox:50%" src="film/s-street.mp4" poster="film/s-street.jpg" muted loop playsinline preload="none"></video>
+      <div class="map"><svg viewBox="-10 -10 440 420" fill="none" stroke="#fff" stroke-width=".9" role="img" aria-label="名古屋の対応エリア">
+      <circle cx="200" cy="200" r="46" opacity=".8"/><circle cx="200" cy="200" r="92" opacity=".6"/><circle cx="200" cy="200" r="140" opacity=".42"/><circle cx="200" cy="200" r="190" opacity=".26"/>
+      <g stroke="none" fill="#FFD84D"><circle cx="200" cy="200" r="3.6"/><circle cx="168" cy="120" r="3"/><circle cx="262" cy="150" r="3"/><circle cx="330" cy="176" r="3"/><circle cx="214" cy="268" r="3"/><circle cx="176" cy="330" r="3"/></g>
+      <g stroke="none"><text x="186" y="226" style="font-size:16px">NAGOYA</text><text x="104" y="110">HIGASHI</text><text x="272" y="144">CHIKUSA</text><text x="340" y="194">MEITO</text><text x="226" y="288">SHOWA</text><text x="188" y="352">MIZUHO</text></g>
+    </svg></div>
+      <div class="tx"><div class="ey">AREA</div><h2>名古屋の5つの区に、<br>伺います</h2><p>地域をしぼっているので、毎週決まった時間に、同じ担当が伺えます。</p><p class="wd"><span>東区</span><span>千種区</span><span>昭和区</span><span>名東区</span><span>瑞穂区</span></p></div>
+    </div>
+    <div class="sd">
+      <video style="--ox:38%" src="film/s-laundry.mp4" poster="film/s-laundry.jpg" muted loop playsinline preload="none"></video>
+      <div class="tx"><div class="ey">LAUNDRY</div><h2>干して、たたんで、<br>決まった場所へ</h2><p>たたみ方もしまう場所も、一度うかがえば、次からは何も言わなくて大丈夫です。（オプション）</p></div>
+    </div>
+    <div class="sd">
+      <video style="--ox:30%" src="film/s-sink.mp4" poster="film/s-sink.jpg" muted loop playsinline preload="none"></video>
+      <div class="tx"><div class="ey">KITCHEN</div><h2>水回りを、<br>毎回きちんと</h2><p>シンクも排水口も、毎週同じ担当が整えます。基本の料金に入っています。</p></div>
+    </div>
+    <div class="sd">
+      <video style="--ox:22%" src="film/s-sheet.mp4" poster="film/s-sheet.jpg" muted loop playsinline preload="none"></video>
+      <div class="tx"><div class="ey">BEDROOM</div><h2>帰ってきたら、<br>家がととのっている</h2><p>掃除機とベッドメイキング。お留守のあいだに終わります。（オプション）</p></div>
+    </div>
+    <div class="cnt"><span id="cn">01</span><span class="cbar"><i id="cb"></i></span><span>04</span></div>
+  </div>
+</div>
+
+<section id="service"><div class="wrap ctr">
+  <div class="ey rv">SERVICE</div>
+  <h2 class="rv">毎月の料金に入る、お掃除</h2>
+  <p class="sl rv">水回りまで、基本の料金に入っています。排水口の洗浄も、キッチンと浴室のお掃除の中で行います。</p>
+  <div class="base rv">
+    <div><div class="hex"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v2M3 12h18v5H3zM6 17v2M18 17v2"/></svg></div><span>リビング</span></div>
+    <div><div class="hex"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM5 10h14M9 7h.01M13 7h.01M9 14h6v3H9z"/></svg></div><span>キッチン</span></div>
+    <div><div class="hex"><svg viewBox="0 0 24 24"><path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg></div><span>浴室</span></div>
+    <div><div class="hex"><svg viewBox="0 0 24 24"><path d="M7 3h4v8H7zM7 11h11a5 5 0 0 1-5 5H9a2 2 0 0 1-2-2zM10 16v5h5v-5"/></svg></div><span>トイレ</span></div>
+    <div><div class="hex"><svg viewBox="0 0 24 24"><path d="M4 13h16a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM12 13V7a2 2 0 0 1 4 0M12 19v2"/></svg></div><span>洗面台</span></div>
+    <div><div class="hex"><svg viewBox="0 0 24 24"><path d="M6 21V4h12v17M4 21h16M14 12h.01"/></svg></div><span>玄関</span></div>
+    <div><div class="hex"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg></div><span>窓拭き</span></div>
+  </div>
+  <div class="free rv"><span><b>無料</b>担当の固定</span><span><b>無料</b>英語での会話</span><span><b>無料</b>鍵のお預かり</span><span><b>無料</b>アプリでの報告</span><span><b>無料</b>道具・洗剤・交通費</span></div>
+</div></section>
+
+
+
+<section id="price"><div class="wrap ctr">
+  <div class="ey rv">PRICE</div>
+  <h2 class="rv">料金は、月額とオプションだけ</h2>
+  <p class="sl rv">入会金は0円。年間契約・月額払いです。金額はすべて税込です。</p>
+  <div class="pr">
+    <div class="pc rv"><h3>週1回</h3><div class="yen">54,500<small>円／月</small></div><div class="nt">1回4時間・月に約4回</div><ul><li>基本のお掃除（水回りまで）</li><li>担当の固定・英語・鍵・アプリ報告</li></ul></div>
+    <div class="pc rec rv"><span class="rb">おすすめ</span><h3>週2回</h3><div class="yen">109,000<small>円／月</small></div><div class="nt">1回4時間・月に約9回</div><ul><li>基本のお掃除（水回りまで）</li><li>担当の固定・英語・鍵・アプリ報告</li></ul></div>
+    <div class="pc rv"><h3>週3回</h3><div class="yen">166,000<small>円／月</small></div><div class="nt">1回4時間・月に約13回</div><ul><li>基本のお掃除（水回りまで）</li><li>担当の固定・英語・鍵・アプリ報告</li><li class="pl">買い物補助が無料</li><li class="pl">金曜仕上げ（週末の前にととのえる）</li><li class="pl">名古屋オルクスの観戦ご招待</li></ul></div>
+  </div>
+  <div class="opt rv" style="text-align:left">
+    <h3>オプション（必要なものだけ足す）</h3>
+    <p>どの回数でも同じ金額です。「今日だけお願いしたい」時は、アプリから1回ごとにも注文できます。</p>
+    <div class="og">
+      <div><span>寝室<small>掃除機、ベッドメイキング</small></span><b>月1,000円</b></div>
+      <div><span>子ども部屋の片付け<small>おもちゃや本を元の場所へ</small></span><b>月1,000円</b></div>
+      <div><span>そのほかのお部屋<small>書斎、客間など・1部屋ごと</small></span><b>月1,000円</b></div>
+      <div><span>ペットのケージの掃除<small>ケージと、まわりの床</small></span><b>月2,000円</b></div>
+      <div><span>洗濯と収納<small>干す、たたむ、しまう</small></span><b>月3,000円</b></div>
+      <div><span>ご家庭のゴミ出し<small>帰る時にゴミを出す</small></span><b>月1,000円</b></div>
+      <div><span>買い物補助<small>お買い物に同行して荷物を持つ</small></span><b>1回500円</b></div>
+      <div><span>年末の大掃除<small>4時間の追加訪問</small></span><b>1回20,000円</b></div>
+    </div>
+    <p class="fn">※ オプションは1回4時間の中で行います。足した分だけ、基本のお掃除の時間が短くなります。<br>※ お料理、アイロンがけ、お子さまのお預かりや送り迎え、介護・医療行為はお受けしていません。</p>
+  </div>
+  <div class="spot rv">
+    <div>
+      <div class="ey">ONE DAY ONLY</div>
+      <h3>「今日だけお願い」も、<br>スマホから</h3>
+      <p>毎月のオプションに入れていない場所も、その日だけ頼めます。前の日までにアプリでチェックを入れると、金額がその場で出ます。</p>
+      <ul>
+        <li><span>寝室</span><b>1回400円</b></li>
+        <li><span>子ども部屋の片付け</span><b>1回400円</b></li>
+        <li><span>そのほかのお部屋</span><b>1回400円</b></li>
+        <li><span>ペットのケージ</span><b>1回700円</b></li>
+        <li><span>洗濯と収納</span><b>1回1,000円</b></li>
+        <li><span>ご家庭のゴミ出し</span><b>1回400円</b></li>
+        <li><span>買い物補助</span><b>1回500円</b></li>
+        <li><span>いつもと違う場所</span><b>無料</b></li>
+      </ul>
+      <p class="fn">※ 1回4時間の中で行います。画面はイメージです。</p>
+    </div>
+    <div class="phn"><img src="app-spot.jpg" alt="その日だけのオプションを選ぶ画面" loading="lazy" width="780" height="1688"></div>
+  </div>
+</div></section>
+
+<section class="eng"><div class="wrap eg">
+  <div>
+    <div class="ey rv">ENGLISH</div>
+    <h2 class="rv">お子さまが、<br>家で英語にふれる</h2>
+    <p class="rv" style="max-width:30em">スタッフとの会話は英語です。毎週同じ人が来るので、あいさつやちょっとした会話が、少しずつ増えていきます。英語のレッスンではありません。ふだんの暮らしの中の英語です。</p>
+    <p class="rv fn">英語が苦手でも大丈夫です。ご要望は日本語で書くと、英語に翻訳されて担当に届きます。</p>
+  </div>
+  <div class="bub">
+    <div class="rv">Good morning!<small>おはよう！</small></div>
+    <div class="rv">Good morning, Maria!<small>おはよう、マリアさん！</small></div>
+    <div class="rv">What did you do at school today?<small>今日は学校で何をしたの？</small></div>
+    <div class="rv">I played soccer!<small>サッカーしたよ！</small></div>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap ctr">
+  <div class="ey rv">TRUST</div>
+  <h2 class="rv">ご家庭をお預かりする、4つの約束</h2>
+  <div class="tr" style="text-align:left">
+    <div class="tc rv"><i>SAME PERSON</i><h3>いつも同じ人が伺います</h3><p>毎週同じ曜日・同じ時間に、同じ担当が伺います。ご家庭のやり方を覚えて、続けていきます。</p></div>
+    <div class="tc rv"><i>KEY</i><h3>鍵は番号で管理します</h3><p>お預かりした鍵には、お名前もご住所も書きません。お留守でも、退出の時に施錠の写真が届きます。</p></div>
+    <div class="tc rv"><i>CLEAR</i><h3>やる場所を、契約で決めます</h3><p>どこをお掃除するかを先に決めて、毎回そのとおりに行います。終わったら、アプリに写真つきの報告が届きます。</p></div>
+    <div class="tc rv"><i>YOUR VOICE</i><h3>お一人おひとりの声を、すぐに</h3><p>始まったばかりのサービスです。「ここをこうしてほしい」というご要望を、いつでもお聞かせください。すぐに直します。</p></div>
+  </div>
+  <div class="scr">
+    <figure class="rv"><div class="phn"><img src="app-key.jpg" alt="鍵のお預かりの画面" loading="lazy" width="780" height="1330"></div><figcaption><b>鍵のお預かり</b><span>鍵は番号だけで管理します。持つのは担当1名。毎月、責任者が現物を確認します。</span></figcaption></figure>
+    <figure class="rv"><div class="phn"><img src="app-report.jpg" alt="お掃除完了と戸締まりの報告の画面" loading="lazy" width="780" height="1440"></div><figcaption><b>お掃除完了と、戸締まりの報告</b><span>終わるたびに、お掃除した場所と写真、窓と玄関のかぎの確認が届きます。</span></figcaption></figure>
+  </div>
+  <p class="fn rv" style="font-size:12.5px;color:var(--sub);margin-top:18px">※ 画面はイメージです。</p>
+  <div class="dress rv" style="text-align:left"><b>スタッフの身だしなみ</b><span>白のポロシャツ</span><span>黄色のエプロン</span><span>黒のズボン</span><span>手袋・マスク</span><span>髪は上で結ぶ</span><span>専用のトートバッグ</span></div>
+</div></section>
+
+<section id="flow" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap ctr">
+  <div class="ey rv">FLOW</div>
+  <h2 class="rv">ご利用までの流れ</h2>
+  <div class="fl">
+    <div class="rv"><b>ご相談・資料請求</b><span>フォームかお電話で、お気軽にどうぞ。</span></div>
+    <div class="rv"><b>ご自宅で面談</b><span>お掃除の場所とご希望を、一緒に決めます。</span></div>
+    <div class="rv"><b>ご契約</b><span>回数とオプションを選ぶと、月額がその場で分かります。</span></div>
+    <div class="rv"><b>訪問スタート</b><span>初回は担当と責任者が一緒に伺います。</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap ctr">
+  <div class="ey rv">FAQ</div>
+  <h2 class="rv">よくあるご質問</h2>
+  <div class="fq" style="text-align:left">
+    <details class="rv"><summary>留守中もお願いできますか。</summary><p>はい。鍵をお預かりし、お留守のあいだに作業を終えます。退出時には施錠の写真をアプリでお届けします。</p></details>
+    <details class="rv"><summary>英語が話せなくても大丈夫ですか。</summary><p>大丈夫です。ご要望は日本語で書いていただくと、英語に翻訳されて担当に届きます。ご報告も日本語で届きます。</p></details>
+    <details class="rv"><summary>掃除の道具や洗剤は、用意が必要ですか。</summary><p>ご用意は不要です。ブラシ、クロス、基本の洗剤は担当が持参します。掃除機だけ、ご家庭のものをお借りします。</p></details>
+    <details class="rv"><summary>契約の期間と、やめる時の決まりは。</summary><p>年間契約で、1年ごとに更新します。お支払いは月額です。やめる場合は、1か月前までにご連絡ください。月の途中でやめる場合も、その月の料金は1か月分をいただきます。</p></details>
+    <details class="rv"><summary>月額のほかに、費用はかかりますか。</summary><p>基本のお掃除だけなら、月額のほかにはかかりません。寝室や洗濯などを足す場合だけ、オプションの料金がかかります。</p></details>
+    <details class="rv"><summary>どの地域に来てもらえますか。</summary><p>名古屋市の東区・千種区・昭和区・名東区・瑞穂区と、その近くに伺います。</p></details>
+  </div>
+</div></section>
+
+<section class="mvv" id="heart"><div class="wrap ctr">
+  <div class="ey rv">OUR HEART</div>
+  <h2 class="rv">私たちの想い</h2>
+  <p class="big rv">主婦と女性、そして<br><em>子どもの未来</em>を助ける。</p>
+  <p class="sub rv">名古屋一、主婦と女性を助け、<br>子どもの未来を支える会社になります。</p>
+  <div class="vals rv">
+    <div class="v"><div class="hex"><span>H</span></div><b>Help</b><small>助ける</small></div>
+    <div class="v"><div class="hex"><span>A</span></div><b>Assurance</b><small>安心を守る</small></div>
+    <div class="v"><div class="hex"><span>C</span></div><b>Care</b><small>思いやる</small></div>
+    <div class="v"><div class="hex"><span>H</span></div><b>Heart</b><small>心をこめる</small></div>
+    <div class="v"><div class="hex"><span>I</span></div><b>Inspire</b><small>未来を広げる</small></div>
+  </div>
+</div></section>
+
+<section class="last"><div class="wrap"><div class="card rv">
+  <img src="logo.png" alt="">
+  <h2>まずは、お話を聞かせてください</h2>
+  <p>ご相談と資料請求は無料です。ご自宅の様子とご希望をうかがって、ぴったりの回数とオプションをご提案します。</p>
+  <a class="btn y" href="request.html">ご相談・資料請求（無料）</a>
+  <div class="tel">0565-42-5002<small>平日 9:00〜18:00</small></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="fg">
+  <img src="logo.png" alt="Hachi Life">
+  <div>Hachi Life（ハチライフ）<br>運営：サンエスサービス株式会社（外国人雇用30年）</div>
+  <div style="margin-left:auto;display:flex;gap:18px;flex-wrap:wrap"><a href="area/">対応エリア</a><a href="column/">コラム</a><a href="privacy.html">プライバシーポリシー</a><a href="en.html">English</a><a href="https://www.instagram.com/hachilife_nagoya/" target="_blank" rel="noopener">Instagram</a></div>
+</div>
+<p style="margin-top:18px;font-size:12px;opacity:.8">当サービスは、介護・医療行為、お子さまのお預かりを行いません。写真と動画はイメージを含みます。© 2026 Hachi Life</p></div></footer>
+
+<script>
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el);});
+// play scene videos only while visible
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.2});
+
+// header blends into the film while a film is behind it
+(()=>{const hd=document.querySelector('header'),fs=[document.getElementById('hero'),document.getElementById('area')];
+function f(){const y=hd.getBoundingClientRect().bottom-4;hd.classList.toggle('ov',fs.some(e=>{const r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y;}));}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+// scroll stage : video changes as you scroll
+(()=>{const stg=document.getElementById('area'),sds=[...stg.querySelectorAll('.sd')],cn=document.getElementById('cn'),cb=document.getElementById('cb');let cur=-1;
+function on(){const r=stg.getBoundingClientRect(),vh=innerHeight,inV=r.top<vh&&r.bottom>0;
+  const i=Math.max(0,Math.min(sds.length-1,Math.floor((-r.top+vh*.5)/vh)));
+  if(i!==cur){cur=i;sds.forEach((s,k)=>s.classList.toggle('on',k===i));cn.textContent='0'+(i+1);cb.style.width=((i+1)/sds.length*100)+'%';}
+  sds.forEach((s,k)=>{const v=s.querySelector('video');if(k===i&&inV){if(v.paused)v.play().catch(()=>{});}else if(!v.paused)v.pause();});}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();})();
+// opening line : typed once
+(()=>{const h=document.getElementById('tw'),hero=document.getElementById('hero');
+const sm=matchMedia('(max-width:700px)').matches,t=sm?'[名古屋で一番]、\n主婦と女性を\n助ける。':'[名古屋で一番]、\n主婦と女性を助ける。';
+const intro=document.getElementById('intro'),hv=document.getElementById('hv');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();hero.classList.add('done');return;}
+const html=n=>{let o='',c=0,em=false;for(const ch of t){if(ch==='['){o+='<em>';em=true;continue;}if(ch===']'){o+='</em>';em=false;continue;}if(c>=n)break;o+=ch==='\n'?'<br>':ch;c++;}if(em)o+='</em>';return o;};
+const p=[...t.replace(/[\[\]]/g,'')],wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{h.innerHTML='';
+// opening: the logo film (the bee flies to the broom), with the five H-A-C-H-I words under it
+const iv=document.getElementById('iv'),h5=document.getElementById('ih5');
+await new Promise(r=>{if(iv.readyState>=3)return r();iv.addEventListener('canplay',r,{once:true});setTimeout(r,2500);});
+let started=true;try{await iv.play();}catch(e){started=false;}
+await wait(started?3300:400);
+const ws=[...h5.children];for(const w of ws){w.classList.add('in');await wait(260);}
+await wait(800);h5.classList.add('mg');await wait(450);document.getElementById('inm2').classList.add('in');await wait(1800);
+try{hv.currentTime=0;hv.play().catch(()=>{});}catch(e){}
+intro.classList.add('out');await wait(1500);
+for(let i=1;i<=p.length;i++){h.innerHTML=html(i)+'<span class="cur"></span>';const ch=p[i-1];await wait(ch==='、'||ch==='。'||ch==='\n'?360:110);}
+hero.classList.add('done');await wait(2400);const c=h.querySelector('.cur');if(c)c.remove();})();})();
+</script>
+</body>
+</html>
